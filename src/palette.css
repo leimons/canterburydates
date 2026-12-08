@@ -1,0 +1,58 @@
+/* ============================================================
+   PALETTE: the ten base colours, then the "roles" the site uses.
+   To re-theme: change a role to point at a different --color-N
+   (or change the hex values of the palette itself).
+   ============================================================ */
+:root {
+  /* --- Base palette --- */
+  --color-1: #d4c591;
+  --color-2: #efdda8;
+  --color-3: #483823;
+  --color-4: #afa577;
+  --color-5: #958455;
+  --color-6: #25170d;
+  --color-7: #7a502b;
+  --color-8: #cab769;
+  --color-9: #5e6859;
+  --color-10: #c14826;
+
+  /* --- Roles (what the site actually uses) --- */
+  --bg: var(--color-6); /* page background */
+  --glow: var(--color-3); /* soft glow at the top of every page */
+  --text: var(--color-2); /* main text */
+  --gold: var(--color-8); /* primary buttons, your chat bubbles */
+  --gold-hover: var(--color-1); /* gold button on hover */
+  --love: var(--color-10); /* the heart button */
+
+  /* --- Tints of the text colour (panels, borders, muted text) --- */
+  --text-muted: color-mix(in srgb, var(--color-2) 70%, transparent);
+  --surface: color-mix(in srgb, var(--color-2) 10%, transparent);
+  --surface-hover: color-mix(in srgb, var(--color-2) 20%, transparent);
+  --surface-strong: color-mix(in srgb, var(--color-2) 30%, transparent);
+  --line: color-mix(in srgb, var(--color-2) 30%, transparent);
+  --gold-soft: color-mix(in srgb, var(--color-8) 15%, transparent);
+
+  /* --- Dark fade over card pictures (keeps text readable) --- */
+  --scrim: color-mix(in srgb, var(--color-6) 90%, transparent);
+  --scrim-mid: color-mix(in srgb, var(--color-6) 40%, transparent);
+  --scrim-soft: color-mix(in srgb, var(--color-6) 35%, transparent);
+}
+
+/* ============================================================
+   RESET: removes the default Vite template styling (the centered
+   1280px column, the body padding and the mismatched side
+   background) so the site truly fills the whole window.
+   ============================================================ */
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  background: var(--bg);
+  display: block;
+  text-align: left;
+  color-scheme: dark;
+}
