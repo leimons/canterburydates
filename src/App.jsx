@@ -1,8 +1,6 @@
 // ============================================================
-// APP: state + page switching
+// APP: state + page switching + site background
 // Flow: Intro -> Dating -> (match) Conversation -> Inbox -> Dating
-//
-// State lives here so it survives moving between pages:
 //   view    which page is showing
 //   deck    candidate ids still to swipe (first = top card)
 //   matches ids you've matched with
@@ -10,6 +8,7 @@
 // ============================================================
 import { useState } from 'react'
 import { CANDIDATES, byId } from './data'
+import background from './assets/background.jpg' // <- your background image
 import IntroPage from './pages/IntroPage'
 import DatingPage from './pages/DatingPage'
 import InboxPage from './pages/InboxPage'
@@ -22,10 +21,9 @@ export default function App() {
   const [deck, setDeck] = useState(CANDIDATES.map((c) => c.id))
   const [matches, setMatches] = useState([])
   const [chats, setChats] = useState({})
-  const [typing, setTyping] = useState(null) // id of who is "typing"
+  const [typing, setTyping] = useState(null)
   const [toast, setToast] = useState('')
 
-  // --- Helpers ---
   const flash = (m) => {
     setToast(m)
     setTimeout(() => setToast(''), 2500)
@@ -40,7 +38,6 @@ export default function App() {
   // --- Dating: handle a swipe ---
   const swipe = (id, dir) => {
     const c = byId[id]
-    console.log('swipe:', id, dir, c.match ? '(matchable)' : '(no match)') // DEBUG: delete once swiping works
     // matchable + rejected -> back of the pile; everyone else leaves the deck
     setDeck((d) => {
       const rest = d.filter((x) => x !== id)
@@ -49,7 +46,7 @@ export default function App() {
     if (dir === 'right' && c.match) {
       setMatches((m) => [...m, id])
       setChats((s) => ({ ...s, [id]: { msgs: [{ from: 'them', text: c.open }], round: 0 } }))
-      setView({ name: 'chat', id }) // match -> open the conversation
+      setView({ name: 'chat', id })
     } else if (dir === 'right') {
       flash(`${c.name} swiped left on you first.`)
     }
@@ -61,10 +58,7 @@ export default function App() {
     const c = byId[id]
     const round = chats[id].round
     const add = (m) => setChats((s) => ({ ...s, [id]: { ...s[id], msgs: [...s[id].msgs, m] } }))
-    setChats((s) => ({
-      ...s,
-      [id]: { msgs: [...s[id].msgs, { from: 'me', text: opt.me }], round: round + 1 },
-    }))
+    setChats((s) => ({ ...s, [id]: { msgs: [...s[id].msgs, { from: 'me', text: opt.me }], round: round + 1 } }))
     setTyping(id)
     setTimeout(() => {
       add({ from: 'them', text: opt.reply })
@@ -77,41 +71,31 @@ export default function App() {
     }, 1000)
   }
 
-  // --- Page switch ---
-  switch (view.name) {
-    case 'intro':
-      return <IntroPage leaving={leaving} onStart={start} />
+  // --- Which page to show ---
+  let page
+  if (view.name === 'intro') page = <IntroPage leaving={leaving} onStart={start} />
+  else if (view.name === 'chat')
+    page = (
+      <ConversationPage
+        c={byId[view.id]}
+        chat={chats[view.id]}
+        typing={typing === view.id}
+        onChoose={(opt) => choose(view.id, opt)}
+        onBack={() => setView({ name: 'inbox' })}
+      />
+    )
+  else if (view.name === 'inbox')
+    page = <InboxPage matches={matches} chats={chats} onOpenChat={(id) => setView({ name: 'chat', id })} onBack={() => setView({ name: 'dating' })} />
+  else
+    page = <DatingPage deck={deck} onSwipe={swipe} inboxCount={matches.length} onOpenInbox={() => setView({ name: 'inbox' })} toast={toast} />
 
-    case 'chat':
-      return (
-        <ConversationPage
-          c={byId[view.id]}
-          chat={chats[view.id]}
-          typing={typing === view.id}
-          onChoose={(opt) => choose(view.id, opt)}
-          onBack={() => setView({ name: 'inbox' })}
-        />
-      )
-
-    case 'inbox':
-      return (
-        <InboxPage
-          matches={matches}
-          chats={chats}
-          onOpenChat={(id) => setView({ name: 'chat', id })}
-          onBack={() => setView({ name: 'dating' })}
-        />
-      )
-
-    default: // 'dating'
-      return (
-        <DatingPage
-          deck={deck}
-          onSwipe={swipe}
-          inboxCount={matches.length}
-          onOpenInbox={() => setView({ name: 'inbox' })}
-          toast={toast}
-        />
-      )
-  }
+  // --- Site background (image + dark tint), behind every page ---
+  return (
+    <div
+      className="h-[100dvh] w-full overflow-hidden bg-cover bg-center"
+      style={{ backgroundImage: `linear-gradient(var(--overlay), var(--overlay)), url(${background})` }}
+    >
+      {page}
+    </div>
+  )
 }
