@@ -6,11 +6,9 @@ export const CANDIDATES = [
   {
     id: "knight",
     name: "Knight",
-    age: 45,
-    emoji: "💋",
     color: "var(--color-10)",
-    job: "Doing good, kingdom",
-    distance: "3 km away",
+    job: "insert 1, insert 2",
+    distance: "1 km away",
     bio: "Brave, experienced, and prudent, sabi ni chaucer",
     tags: ["Swords", "fighting"],
     match: true,
@@ -31,14 +29,12 @@ export const CANDIDATES = [
     close: "sige ayoko na sayo",
   },
   {
-    id: "squire",
-    name: "Squire",
-    age: 20,
-    emoji: "🎸",
+    id: "wife",
+    name: "Wife of Bath",
     color: "var(--color-9)",
-    job: "Knight\u2019s son, part-time poet",
+    job: "insert 1, insert 2",
     distance: "1 km away",
-    bio: "Curly hair, curlier sentences. Writes love songs about people he met once. Dad is a knight, so yes, I have a horse.",
+    bio: "yes i am a wife.",
     tags: ["Lute", "Sonnets", "Embroidery"],
     match: true,
     open: "hey!! sorry, was mid-song. wrote a sonnet about your first photo.",
@@ -79,13 +75,11 @@ export const CANDIDATES = [
       "See you at the inn. I\u2019ll be the one in the most embroidered sleeves.",
   },
   {
-    id: "clerk",
-    name: "Clerk",
-    age: 27,
-    emoji: "📚",
+    id: "pardoner",
+    name: "Pardoner",
     color: "var(--color-7)",
-    job: "Student, Oxford",
-    distance: "88 km away",
+    job: "insert 1, insert 2",
+    distance: "1 km away",
     bio: "Would rather be reading. Owns twenty books and one candle. Will reply eventually.",
     tags: ["Aristotle", "Quiet", "Poor but happy"],
     match: true,
@@ -127,22 +121,8 @@ export const CANDIDATES = [
       "Tuesday, after vespers. I\u2019ll write it on my hand so I don\u2019t forget.",
   },
   {
-    id: "pardoner",
-    name: "Pardoner",
-    age: 38,
-    emoji: "🧿",
-    color: "var(--color-5)",
-    job: "Independent relic dealer",
-    distance: "5 km away",
-    bio: "Genuine pig bones, certified saint\u2019s. DM for absolution. Not financial advice, but it IS spiritual advice.",
-    tags: ["Relics", "Pardons", "Cash only"],
-    match: false,
-  },
-  {
-    id: "miller",
-    name: "Miller",
-    age: 41,
-    emoji: "🍺",
+    id: "fiveworkers",
+    name: "Five Craft Workers",
     color: "var(--color-3)",
     job: "Runs the mill",
     distance: "2 km away",
@@ -151,10 +131,203 @@ export const CANDIDATES = [
     match: false,
   },
   {
-    id: "summoner",
-    name: "Summoner",
-    age: 36,
-    emoji: "🔥",
+    id: "squire",
+    name: "Squire",
+    color: "var(--color-7)",
+    job: "insert 1, insert 2",
+    distance: "1 km away",
+    bio: "Would rather be reading. Owns twenty books and one candle. Will reply eventually.",
+    tags: ["Aristotle", "Quiet", "Poor but happy"],
+    match: true,
+    open: "Hi. Sorry for the late reply. I was finishing a book. It was 600 pages.",
+    rounds: [
+      [
+        {
+          me: "It\u2019s been three weeks.",
+          reply: "Time is a construct, but I do see your point.",
+        },
+        {
+          me: "No worries, what book?",
+          reply: "Aristotle. Don\u2019t leave. It gets better.",
+        },
+      ],
+      [
+        {
+          me: "What do you look for in a partner?",
+          reply: "Patience. Someone to share the books and the one candle.",
+        },
+        {
+          me: "Do you have any money?",
+          reply:
+            "I spend it all on books and prayers for my friends\u2019 souls. So no.",
+        },
+      ],
+      [
+        {
+          me: "Coffee at the library?",
+          reply: "Quiet voices. And I\u2019ll bring the second candle.",
+        },
+        {
+          me: "I\u2019m not much of a reader.",
+          reply: "That\u2019s okay. I\u2019ll read to you.",
+        },
+      ],
+    ],
+    close:
+      "Tuesday, after vespers. I\u2019ll write it on my hand so I don\u2019t forget.",
+  },
+  {
+    id: "reeve",
+    name: "Reeve",
+    color: "var(--color-3)",
+    job: "Runs the mill",
+    distance: "2 km away",
+    bio: "Will headbutt a door off its hinges. Bagpipes at parties. Do not ask about the carpenter story.",
+    tags: ["Bagpipes", "Wrestling", "Loud"],
+    match: false,
+  },
+  {
+    id: "clerk",
+    name: "Clerk",
+    color: "var(--color-7)",
+    job: "insert 1, insert 2",
+    distance: "1 km away",
+    bio: "Would rather be reading. Owns twenty books and one candle. Will reply eventually.",
+    tags: ["Aristotle", "Quiet", "Poor but happy"],
+    match: true,
+    open: "Hi. Sorry for the late reply. I was finishing a book. It was 600 pages.",
+    rounds: [
+      [
+        {
+          me: "It\u2019s been three weeks.",
+          reply: "Time is a construct, but I do see your point.",
+        },
+        {
+          me: "No worries, what book?",
+          reply: "Aristotle. Don\u2019t leave. It gets better.",
+        },
+      ],
+      [
+        {
+          me: "What do you look for in a partner?",
+          reply: "Patience. Someone to share the books and the one candle.",
+        },
+        {
+          me: "Do you have any money?",
+          reply:
+            "I spend it all on books and prayers for my friends\u2019 souls. So no.",
+        },
+      ],
+      [
+        {
+          me: "Coffee at the library?",
+          reply: "Quiet voices. And I\u2019ll bring the second candle.",
+        },
+        {
+          me: "I\u2019m not much of a reader.",
+          reply: "That\u2019s okay. I\u2019ll read to you.",
+        },
+      ],
+    ],
+    close:
+      "Tuesday, after vespers. I\u2019ll write it on my hand so I don\u2019t forget.",
+  },
+  {
+    id: "manoflaw",
+    name: "Man of Law",
+    color: "var(--color-7)",
+    job: "insert 1, insert 2",
+    distance: "1 km away",
+    bio: "Would rather be reading. Owns twenty books and one candle. Will reply eventually.",
+    tags: ["Aristotle", "Quiet", "Poor but happy"],
+    match: true,
+    open: "Hi. Sorry for the late reply. I was finishing a book. It was 600 pages.",
+    rounds: [
+      [
+        {
+          me: "It\u2019s been three weeks.",
+          reply: "Time is a construct, but I do see your point.",
+        },
+        {
+          me: "No worries, what book?",
+          reply: "Aristotle. Don\u2019t leave. It gets better.",
+        },
+      ],
+      [
+        {
+          me: "What do you look for in a partner?",
+          reply: "Patience. Someone to share the books and the one candle.",
+        },
+        {
+          me: "Do you have any money?",
+          reply:
+            "I spend it all on books and prayers for my friends\u2019 souls. So no.",
+        },
+      ],
+      [
+        {
+          me: "Coffee at the library?",
+          reply: "Quiet voices. And I\u2019ll bring the second candle.",
+        },
+        {
+          me: "I\u2019m not much of a reader.",
+          reply: "That\u2019s okay. I\u2019ll read to you.",
+        },
+      ],
+    ],
+    close:
+      "Tuesday, after vespers. I\u2019ll write it on my hand so I don\u2019t forget.",
+  },
+
+  {
+    id: "physician",
+    name: "Physician",
+    color: "var(--color-7)",
+    job: "insert 1, insert 2",
+    distance: "1 km away",
+    bio: "Would rather be reading. Owns twenty books and one candle. Will reply eventually.",
+    tags: ["Aristotle", "Quiet", "Poor but happy"],
+    match: true,
+    open: "Hi. Sorry for the late reply. I was finishing a book. It was 600 pages.",
+    rounds: [
+      [
+        {
+          me: "It\u2019s been three weeks.",
+          reply: "Time is a construct, but I do see your point.",
+        },
+        {
+          me: "No worries, what book?",
+          reply: "Aristotle. Don\u2019t leave. It gets better.",
+        },
+      ],
+      [
+        {
+          me: "What do you look for in a partner?",
+          reply: "Patience. Someone to share the books and the one candle.",
+        },
+        {
+          me: "Do you have any money?",
+          reply:
+            "I spend it all on books and prayers for my friends\u2019 souls. So no.",
+        },
+      ],
+      [
+        {
+          me: "Coffee at the library?",
+          reply: "Quiet voices. And I\u2019ll bring the second candle.",
+        },
+        {
+          me: "I\u2019m not much of a reader.",
+          reply: "That\u2019s okay. I\u2019ll read to you.",
+        },
+      ],
+    ],
+    close:
+      "Tuesday, after vespers. I\u2019ll write it on my hand so I don\u2019t forget.",
+  },
+  {
+    id: "canon",
+    name: "Canon",
     color: "var(--color-4)",
     job: "Church court officer",
     distance: "4 km away",
@@ -162,7 +335,99 @@ export const CANDIDATES = [
     tags: ["Garlic", "Leverage", "Wine"],
     match: false,
   },
+  {
+    id: "franklin",
+    name: "Franklin",
+    color: "var(--color-7)",
+    job: "insert 1, insert 2",
+    distance: "1 km away",
+    bio: "Would rather be reading. Owns twenty books and one candle. Will reply eventually.",
+    tags: ["Aristotle", "Quiet", "Poor but happy"],
+    match: true,
+    open: "Hi. Sorry for the late reply. I was finishing a book. It was 600 pages.",
+    rounds: [
+      [
+        {
+          me: "It\u2019s been three weeks.",
+          reply: "Time is a construct, but I do see your point.",
+        },
+        {
+          me: "No worries, what book?",
+          reply: "Aristotle. Don\u2019t leave. It gets better.",
+        },
+      ],
+      [
+        {
+          me: "What do you look for in a partner?",
+          reply: "Patience. Someone to share the books and the one candle.",
+        },
+        {
+          me: "Do you have any money?",
+          reply:
+            "I spend it all on books and prayers for my friends\u2019 souls. So no.",
+        },
+      ],
+      [
+        {
+          me: "Coffee at the library?",
+          reply: "Quiet voices. And I\u2019ll bring the second candle.",
+        },
+        {
+          me: "I\u2019m not much of a reader.",
+          reply: "That\u2019s okay. I\u2019ll read to you.",
+        },
+      ],
+    ],
+    close:
+      "Tuesday, after vespers. I\u2019ll write it on my hand so I don\u2019t forget.",
+  },
+  {
+    id: "unsure",
+    name: "Unsure",
+    color: "var(--color-7)",
+    job: "insert 1, insert 2",
+    distance: "1 km away",
+    bio: "Would rather be reading. Owns twenty books and one candle. Will reply eventually.",
+    tags: ["Aristotle", "Quiet", "Poor but happy"],
+    match: true,
+    open: "Hi. Sorry for the late reply. I was finishing a book. It was 600 pages.",
+    rounds: [
+      [
+        {
+          me: "It\u2019s been three weeks.",
+          reply: "Time is a construct, but I do see your point.",
+        },
+        {
+          me: "No worries, what book?",
+          reply: "Aristotle. Don\u2019t leave. It gets better.",
+        },
+      ],
+      [
+        {
+          me: "What do you look for in a partner?",
+          reply: "Patience. Someone to share the books and the one candle.",
+        },
+        {
+          me: "Do you have any money?",
+          reply:
+            "I spend it all on books and prayers for my friends\u2019 souls. So no.",
+        },
+      ],
+      [
+        {
+          me: "Coffee at the library?",
+          reply: "Quiet voices. And I\u2019ll bring the second candle.",
+        },
+        {
+          me: "I\u2019m not much of a reader.",
+          reply: "That\u2019s okay. I\u2019ll read to you.",
+        },
+      ],
+    ],
+    close:
+      "Tuesday, after vespers. I\u2019ll write it on my hand so I don\u2019t forget.",
+  },
 ];
 
-// Lookup helper: byId['alisoun'] -> candidate object
+// Lookup helper: byId['knight'] -> candidate object
 export const byId = Object.fromEntries(CANDIDATES.map((c) => [c.id, c]));

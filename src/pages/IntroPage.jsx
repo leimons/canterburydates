@@ -1,22 +1,25 @@
 // ============================================================
-// PAGE 1: Intro ("Meet the candidates") - uses the whole page
+// landing page
 // ============================================================
 export default function IntroPage({ leaving, onStart }) {
   return (
     <main className="grid h-full place-items-center p-6">
-      <div className={`text-center transition-all duration-500 ${leaving ? '-translate-y-6 opacity-0' : ''}`}>
-        {/* --- Title --- */}
-        <h1 className="font-display text-5xl leading-tight sm:text-7xl">Meet the candidates</h1>
-        {/* --- Tagline --- */}
-        <p className="mx-auto mt-4 max-w-sm text-[color:var(--text-muted)]">Six pilgrims on the road to Canterbury. Swipe right on the ones worth your time.</p>
-        {/* --- Start button --- */}
+      <div
+        className={`text-center transition-all duration-500 ${leaving ? "-translate-y-6 opacity-0" : ""}`}
+      >
+        <h1 className="font-display text-5xl leading-none sm:text-7xl">
+          Mete The Candidats.
+        </h1>
+        <p className="mx-auto max-w-sm text-[color:var(--text-muted)]">
+          Fynde love on the wey to Caunterbury.
+        </p>
         <button
           onClick={onStart}
           className="mt-8 rounded-full bg-[color:var(--gold)] px-10 py-3 text-lg font-medium text-[color:var(--bg)] hover:bg-[color:var(--gold-hover)]"
         >
-          Let&apos;s go
+          go forth
         </button>
       </div>
     </main>
-  )
+  );
 }

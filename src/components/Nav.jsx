@@ -13,14 +13,14 @@ export default function Nav({ title, onBack, right }) {
         {onBack && (
           <button
             onClick={onBack}
-            className="rounded-full px-3 py-1 hover:bg-[color:var(--surface)]"
+            className="rounded-full px-3 hover:bg-[color:var(--surface)]"
           >
             ‹ Back
           </button>
         )}
       </div>
       {/* --- Center: title --- */}
-      <h2 className="font-display text-2xl">{title}</h2>
+      <h2 className="font-display text-2xl pt-3">Caunterbury Dates</h2>
       {/* --- Right: custom slot --- */}
       <div className="flex w-24 justify-end">{right}</div>
     </nav>
