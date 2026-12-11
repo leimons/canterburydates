@@ -1,6 +1,10 @@
 // match: true  -> swiping right gets you a conversation
 // match: false -> swiping right gets you politely refused
 // Every conversation = 1 opener + 3 rounds x (your pick + their reply) + 1 closer = 8 messages (max 10)
+const photos = import.meta.glob("./assets/set1/*.jpg", {
+  eager: true,
+  import: "default",
+});
 
 export const CANDIDATES = [
   {
@@ -278,7 +282,52 @@ export const CANDIDATES = [
     close:
       "Tuesday, after vespers. I\u2019ll write it on my hand so I don\u2019t forget.",
   },
-
+  {
+    id: "merchant",
+    name: "Merchant",
+    color: "var(--color-7)",
+    job: "insert 1, insert 2",
+    distance: "1 km away",
+    bio: "pasok mga suki",
+    tags: ["tag1", "tag2"],
+    match: true,
+    open: "Hi. Sorry for the late reply. I was finishing a book. It was 600 pages.",
+    rounds: [
+      [
+        {
+          me: "It\u2019s been three weeks.",
+          reply: "Time is a construct, but I do see your point.",
+        },
+        {
+          me: "No worries, what book?",
+          reply: "Aristotle. Don\u2019t leave. It gets better.",
+        },
+      ],
+      [
+        {
+          me: "What do you look for in a partner?",
+          reply: "Patience. Someone to share the books and the one candle.",
+        },
+        {
+          me: "Do you have any money?",
+          reply:
+            "I spend it all on books and prayers for my friends\u2019 souls. So no.",
+        },
+      ],
+      [
+        {
+          me: "Coffee at the library?",
+          reply: "Quiet voices. And I\u2019ll bring the second candle.",
+        },
+        {
+          me: "I\u2019m not much of a reader.",
+          reply: "That\u2019s okay. I\u2019ll read to you.",
+        },
+      ],
+    ],
+    close:
+      "Tuesday, after vespers. I\u2019ll write it on my hand so I don\u2019t forget.",
+  },
   {
     id: "physician",
     name: "Physician",
@@ -431,3 +480,6 @@ export const CANDIDATES = [
 
 // Lookup helper: byId['knight'] -> candidate object
 export const byId = Object.fromEntries(CANDIDATES.map((c) => [c.id, c]));
+CANDIDATES.forEach((c) => {
+  c.image = photos[`./assets/set1/${c.id}.jpg`];
+});

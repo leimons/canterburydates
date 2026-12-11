@@ -99,7 +99,7 @@ export default function ProfileCard({ c, fly, onSwipe }) {
               src={c.image}
               alt=""
               draggable={false}
-              className="h-full w-full object-cover sepia"
+              className="h-full w-full object-cover"
             />
           ) : (
             <div className="grid h-full place-items-center text-8xl text-[color:var(--text)]">

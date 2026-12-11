@@ -21,6 +21,7 @@ export default function InboxPage({ matches, chats, onOpenChat, onBack }) {
         {/* --- Conversation list --- */}
         <ul className="min-h-0 flex-1 space-y-2 overflow-y-auto overflow-x-hidden">
           {matches.map((id) => {
+            const c = byId[id];
             const msgs = chats[id].msgs;
             return (
               <li key={id}>
@@ -29,14 +30,22 @@ export default function InboxPage({ matches, chats, onOpenChat, onBack }) {
                   className="flex w-full items-center gap-3 rounded-2xl bg-[color:var(--surface)] p-3 text-left hover:bg-[color:var(--surface-hover)] sm:gap-4 sm:p-4"
                 >
                   <span
-                    className="grid h-12 w-12 shrink-0 place-items-center rounded-full text-2xl sm:h-14 sm:w-14 sm:text-3xl"
-                    style={{ background: byId[id].color }}
+                    className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-full text-2xl sm:h-14 sm:w-14 sm:text-3xl"
+                    style={{ background: c.color }}
                   >
-                    {byId[id].emoji}
+                    {c.image ? (
+                      <img
+                        src={c.image}
+                        alt={c.name}
+                        className="h-full w-full object-cover object-top"
+                      />
+                    ) : (
+                      c.emoji
+                    )}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-base font-medium sm:text-lg">
-                      {byId[id].name}
+                      {c.name}
                     </span>
                     <span className="block truncate text-sm text-[color:var(--text-muted)] sm:text-base">
                       {msgs[msgs.length - 1].text}
