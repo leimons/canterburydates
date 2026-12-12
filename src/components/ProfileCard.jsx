@@ -62,7 +62,7 @@ export default function ProfileCard({ c, fly, onSwipe }) {
         transition: drag ? "none" : "transform .3s",
         touchAction: "pan-y",
       }}
-      className="absolute inset-0 cursor-grab select-none overflow-hidden rounded-3xl bg-[color:var(--color-1)] text-[color:var(--bg)] shadow-2xl active:cursor-grabbing"
+      className="absolute inset-0 cursor-grab select-none overflow-hidden rounded-xl bg-[color:var(--color-1)] text-[color:var(--bg)] shadow-2xl active:cursor-grabbing"
     >
       <img
         src={cardMobile}
@@ -98,13 +98,13 @@ export default function ProfileCard({ c, fly, onSwipe }) {
 
           {/* dark fade + name block, pinned to the bottom of the photo */}
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-5 pb-4 pt-20 text-[color:var(--text)] md:px-8 md:pb-6">
-            <h3 className="font-display text-3xl leading-tight md:text-5xl">
+            <h3 className="sigItems text-2xl leading-none md:text-3xl">
               {c.name}
               {c.age && `, ${c.age}`}
             </h3>
             {(c.location ?? c.distance) && (
               <span className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-sm backdrop-blur-sm md:text-base">
-                📍 {c.location ?? c.distance}
+                🏠︎ {c.location ?? c.distance}
               </span>
             )}
           </div>
@@ -112,11 +112,11 @@ export default function ProfileCard({ c, fly, onSwipe }) {
 
         {/* ---------- RIGHT: bio + LF ---------- */}
         <div className="flex min-h-0 flex-col justify-center px-6 py-4 md:min-w-0 md:py-8 md:pl-8 md:pr-8">
-          <h4 className="font-display shrink-0 text-xl md:text-2xl">Of me</h4>
+          <h4 className="sigItems shrink-0 text-xl md:text-2xl">Of me</h4>
 
           {/* bio scrolls on its own if it's long */}
           <div className="mt-2 min-h-0 overflow-y-auto pr-1">
-            <p className="text-[0.75rem] leading-5 text-[color:var(--color-3)] md:text-[0.875rem] md:leading-6">
+            <p className="text-[0.75rem] font-bold leading-5 text-[color:var(--color-3)] md:text-[0.875rem] md:leading-6">
               {c.bio}
             </p>
           </div>
@@ -124,10 +124,10 @@ export default function ProfileCard({ c, fly, onSwipe }) {
           {/* LF */}
           {c.lf && (
             <div className="mt-auto shrink-0 rounded-lg border-l-4 border-[color:var(--color-10)] bg-black/5 px-3 py-2 md:px-4 md:py-2.5">
-              <p className="font-display text-sm font-bold leading-none text-[color:var(--color-10)] md:text-base">
+              <p className="sigItems text-sm font-bold leading-none text-[color:var(--color-10)] md:text-base">
                 Sekyng for:
               </p>
-              <p className="mt-1 text-xs italic leading-snug md:text-sm">
+              <p className="mt-1 text-xs font-bold italic leading-snug md:text-sm">
                 {c.lf}
               </p>
             </div>
