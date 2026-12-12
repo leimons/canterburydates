@@ -34,11 +34,11 @@
   /* --- tints --- */
   --overlay: color-mix(in srgb, var(--color-6) 45%, transparent);
 
-  /* dark tint over the background image */
+  /* dark tint bgimg */
   --nav: color-mix(in srgb, var(--color-6) 75%, transparent); /* top bar */
   --panel: color-mix(in srgb, var(--color-5) 80%, transparent);
 
-  /* inbox + chat panel */
+  /* inbox chat panel */
   --panel-line: color-mix(in srgb, var(--color-2) 30%, transparent);
 
   /* thin outlines */
@@ -72,17 +72,16 @@ body {
 .font-display {
   font-family: "IM Fell English", serif;
 }
-/* --- Scrollbars (every scrolling area on the site) --- */
+/* --- scrollbars --- */
 :root {
-  --scrollbar-thumb: var(--color-5); /* bar colour: change to any --color-N */
+  --scrollbar-thumb: var(--color-5);
 }
 
 * {
-  scrollbar-width: thin; /* use "auto" for a thicker bar */
-  scrollbar-color: var(--scrollbar-thumb) transparent; /* bar, then track */
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
 }
 
-/* Fallback for older Safari */
 @supports not (scrollbar-color: auto) {
   *::-webkit-scrollbar {
     width: 8px;

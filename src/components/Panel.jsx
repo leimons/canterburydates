@@ -14,7 +14,6 @@ export default function Panel({ children }) {
 export function PanelHeader({ title, onBack, avatar }) {
   return (
     <header className="mb-3 grid shrink-0 grid-cols-[1fr_auto_1fr] items-center gap-3 border-b border-[color:var(--panel-line)] pb-3">
-      {/* --- Left: back button --- */}
       <div className="justify-self-start">
         <button
           onClick={onBack}
@@ -23,16 +22,13 @@ export function PanelHeader({ title, onBack, avatar }) {
           ‹ Back
         </button>
       </div>
-
-      {/* --- Center: avatar + name --- */}
-      {/* --- style={{ color: "var(--color-9)" }} --- */}
+      {/* --- center --- */}
       <div className="flex items-center justify-center gap-3">
         <h2 className="sigItems whitespace-nowrap pt-1 text-xl font-bold leading-none sm:text-2xl">
           {title}
         </h2>
       </div>
-
-      {/* --- Right: empty spacer --- */}
+      {/* --- right --- */}
       <div />
     </header>
   );

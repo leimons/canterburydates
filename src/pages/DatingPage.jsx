@@ -30,13 +30,13 @@ export default function DatingPage({
 
   return (
     <main className="flex h-full flex-col overflow-hidden">
-      {/* --- Nav --- */}
+      {/* --- nav --- */}
       <Nav
         title="Canterbury"
         right={<InboxButton count={inboxCount} onClick={onOpenInbox} />}
       />
 
-      {/* --- card area: change max-w-3xl / max-h-[38rem] to resize the cards --- */}
+      {/* --- card --- */}
       <div className="grid min-h-0 flex-1 place-items-center px-4 py-3 sm:px-8">
         <div className="relative h-full w-full max-w-4xl md:max-h-[32rem]">
           {!top && (

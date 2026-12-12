@@ -8,14 +8,10 @@ import Panel, { PanelHeader } from "../components/Panel";
 export default function InboxPage({ matches, chats, onOpenChat, onBack }) {
   return (
     <main className="flex h-full flex-col overflow-hidden">
-      {/* Nav is the same on every page now (no back button) */}
       <Nav title="Canterbury" />
       <Panel>
         <div className="flex min-h-0 flex-1 flex-col px-[20px]">
-          {/* --- Header: back button + title --- */}
           <PanelHeader onBack={onBack} title="Inbox" />
-
-          {/* --- empty --- */}
           {matches.length === 0 && (
             <p className="m-auto text-center text-[color:var(--text-muted)]">
               Noon ysene. Kepe on fyndynge.

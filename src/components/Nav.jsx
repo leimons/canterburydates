@@ -1,12 +1,8 @@
+// ============================================================
+// nav
+// ============================================================
 import tapeBg from "../assets/tape.jpg";
 
-// ============================================================
-// COMPONENT: Nav (full-width top bar; touches top, left, right)
-// h-20 on mobile for the two-line title, h-16 on desktop.
-//   - title -> centered heading
-//   - onBack -> shows a "Back" button on the left
-//   - right -> anything on the right (e.g. <InboxButton />)
-// ============================================================
 export default function Nav({ title, onBack, right }) {
   return (
     <nav
@@ -17,7 +13,7 @@ export default function Nav({ title, onBack, right }) {
       }}
       className="grid h-20 w-full shrink-0 grid-cols-[1fr_auto_1fr] items-center gap-2 border-b border-[color:var(--panel-line)] px-3 backdrop-blur sm:h-16 sm:px-8"
     >
-      {/* --- Left: back button or balanced empty track --- */}
+      {/* --- left --- */}
       <div className="flex justify-start">
         {onBack && (
           <button
@@ -29,19 +25,19 @@ export default function Nav({ title, onBack, right }) {
         )}
       </div>
 
-      {/* --- Center: stacked two lines on mobile, single line on sm+ --- */}
+      {/* --- center --- */}
       <h2 className="sigItems text-center text-lg leading-tight sm:pt-3 sm:text-2xl sm:leading-none">
         Caunterbury
         <span className="block sm:inline sm:before:content-['_']">Dates</span>
       </h2>
 
-      {/* --- Right: custom slot --- */}
+      {/* --- right --- */}
       <div className="flex justify-end">{right}</div>
     </nav>
   );
 }
 
-// --- Inbox button with match-count badge (used on the dating page) ---
+// --- inbox button --- //
 export function InboxButton({ count, onClick }) {
   return (
     <button

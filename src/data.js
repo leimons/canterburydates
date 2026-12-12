@@ -505,7 +505,7 @@ export const CANDIDATES = [
   },
 ];
 
-// Lookup helper: byId['knight'] -> candidate object
+// lookup
 export const byId = Object.fromEntries(CANDIDATES.map((c) => [c.id, c]));
 CANDIDATES.forEach((c) => {
   c.image = photos[`./assets/set1/${c.id}.jpg`];

@@ -120,21 +120,6 @@ code {
   background: var(--code-bg);
 }
 
-/* ============================================================
-   FONTS — Swap the filenames below whenever you download new ones
-   ============================================================ */
-@font-face {
-  font-family: "AppTitle";
-  src: url("./assets/fonts/your-title-font.woff2") format("woff2");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "AppBody";
-  src: url("./assets/fonts/your-body-font.woff2") format("woff2");
-  font-display: swap;
-}
-
 @font-face {
   font-family: "Uncial Antiqua";
   src: url("./assets/fonts/UncialAntiqua-Regular.ttf") format("truetype");
