@@ -22,7 +22,7 @@ export default function InboxPage({ matches, chats, onOpenChat, onBack }) {
         )}
 
         {/* --- conversation list --- */}
-        <ul className="min-h-0 flex-1 space-y-2 overflow-y-auto overflow-x-hidden">
+        <ul className="min-h-0 flex-1 space-y-1.5 overflow-y-auto overflow-x-hidden">
           {matches.map((id) => {
             const c = byId[id];
             const msgs = chats[id].msgs;
@@ -30,10 +30,10 @@ export default function InboxPage({ matches, chats, onOpenChat, onBack }) {
               <li key={id}>
                 <button
                   onClick={() => onOpenChat(id)}
-                  className="flex w-full items-center gap-3 rounded-2xl bg-[color:var(--surface)] p-3 text-left hover:bg-[color:var(--surface-hover)] sm:gap-4 sm:p-4"
+                  className="flex w-full items-center gap-3 rounded-xl bg-[color:var(--surface)] px-3 py-2 text-left hover:bg-[color:var(--surface-hover)] sm:py-2.5"
                 >
                   <span
-                    className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-full text-2xl sm:h-14 sm:w-14 sm:text-3xl"
+                    className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-full text-xl sm:h-11 sm:w-11 sm:text-2xl"
                     style={{ background: c.color }}
                   >
                     {c.image ? (
@@ -46,11 +46,11 @@ export default function InboxPage({ matches, chats, onOpenChat, onBack }) {
                       c.emoji
                     )}
                   </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-base font-medium sm:text-lg">
+                  <span className="min-w-0 flex-1 leading-tight">
+                    <span className="block text-sm font-medium sm:text-base">
                       {c.name}
                     </span>
-                    <span className="block truncate text-sm text-[color:var(--text-muted)] sm:text-base">
+                    <span className="mt-0.5 block truncate text-xs text-[color:var(--text-muted)] sm:text-sm">
                       {msgs[msgs.length - 1].text}
                     </span>
                   </span>

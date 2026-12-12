@@ -72,3 +72,27 @@ body {
 .font-display {
   font-family: "IM Fell English", serif;
 }
+/* --- Scrollbars (every scrolling area on the site) --- */
+:root {
+  --scrollbar-thumb: var(--color-5); /* bar colour: change to any --color-N */
+}
+
+* {
+  scrollbar-width: thin; /* use "auto" for a thicker bar */
+  scrollbar-color: var(--scrollbar-thumb) transparent; /* bar, then track */
+}
+
+/* Fallback for older Safari */
+@supports not (scrollbar-color: auto) {
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
+  }
+}

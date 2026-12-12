@@ -5,125 +5,6 @@ const photos = import.meta.glob("./assets/set1/*.jpg", {
 
 export const CANDIDATES = [
   {
-    id: "knight",
-    name: "Knight",
-    color: "var(--color-10)",
-    location: "1 km away",
-    bio: "Brave, experienced, and prudent, sabi ni chaucer",
-    match: true,
-    open: "IDK pa hwhawhhawhaa",
-    rounds: [
-      [
-        {
-          me: "I\u2019m saying something here",
-          reply: "Im replying to something here",
-        },
-        { me: "reply once more?", reply: "yes, replying here again" },
-      ],
-      [
-        { me: "wht do we think?", reply: "okay  naman ata" },
-        { me: "what do you think?", reply: "test lang" },
-      ],
-    ],
-    close: "sige ayoko na sayo",
-  },
-  {
-    id: "wife",
-    name: "Wife of Bath",
-    color: "var(--color-9)",
-    location: "1 km away",
-    bio: "yes i am a wife.",
-    match: true,
-    open: "hey!! sorry, was mid-song. wrote a sonnet about your first photo.",
-    rounds: [
-      [
-        {
-          me: "From one photo?",
-          reply:
-            "I\u2019m a romantic, it\u2019s a lot of lines. Fourteen, to be precise.",
-        },
-        {
-          me: "Read it to me.",
-          reply:
-            '"O thou, whose profile\u2026" okay it needs work. But the feeling is real.',
-        },
-      ],
-      [
-        {
-          me: "What do you do for fun?",
-          reply:
-            "Jousting, lute, looking good in a doublet. Mostly the last one.",
-        },
-        {
-          me: "You seem intense.",
-          reply:
-            "My dad says that too. He\u2019s a knight. Very supportive, very armored.",
-        },
-      ],
-      [
-        { me: "Dinner on Saturday?", reply: "YES. I\u2019ll bring the lute." },
-        {
-          me: "Maybe leave the lute.",
-          reply: "\u2026I\u2019ll bring a smaller lute.",
-        },
-      ],
-    ],
-    close:
-      "See you at the inn. I\u2019ll be the one in the most embroidered sleeves.",
-  },
-  {
-    id: "pardoner",
-    name: "Pardoner",
-    color: "var(--color-7)",
-    location: "1 km away",
-    bio: "Would rather be reading. Owns twenty books and one candle. Will reply eventually.",
-    match: true,
-    open: "Hi. Sorry for the late reply. I was finishing a book. It was 600 pages.",
-    rounds: [
-      [
-        {
-          me: "It\u2019s been three weeks.",
-          reply: "Time is a construct, but I do see your point.",
-        },
-        {
-          me: "No worries, what book?",
-          reply: "Aristotle. Don\u2019t leave. It gets better.",
-        },
-      ],
-      [
-        {
-          me: "What do you look for in a partner?",
-          reply: "Patience. Someone to share the books and the one candle.",
-        },
-        {
-          me: "Do you have any money?",
-          reply:
-            "I spend it all on books and prayers for my friends\u2019 souls. So no.",
-        },
-      ],
-      [
-        {
-          me: "Coffee at the library?",
-          reply: "Quiet voices. And I\u2019ll bring the second candle.",
-        },
-        {
-          me: "I\u2019m not much of a reader.",
-          reply: "That\u2019s okay. I\u2019ll read to you.",
-        },
-      ],
-    ],
-    close:
-      "Tuesday, after vespers. I\u2019ll write it on my hand so I don\u2019t forget.",
-  },
-  {
-    id: "fiveworkers",
-    name: "Five Craft Workers",
-    color: "var(--color-3)",
-    location: "2 km away",
-    bio: "Will headbutt a door off its hinges. Bagpipes at parties. Do not ask about the carpenter story.",
-    match: false,
-  },
-  {
     id: "squire",
     name: "The Squire",
     age: "20",
@@ -132,43 +13,186 @@ export const CANDIDATES = [
     bio: "Curly hair (natural, I swear). I sing, play the flute, write poems, joust, draw, and dance, and I carve a mean roast at my father’s table. I’ve ridden out in Alabang, Parañaque, and Muntinlupa (even if I’m from QC) all to impress a lady (she’s not on this app, though, so here I am 😉). I sleep about as much as a nightingale, so midnight serenades are welcome.",
     lf: "Someone who appreciates a love song and a very embroidered coat.",
     match: true,
-    open: "Hi. Sorry for the late reply. I was finishing a book. It was 600 pages.",
+    open: "Hail, fair match! I was just composing a song in your honor. It only has two verses so far, but the second rhymes beautifully with 'May.' How do you do?",
     rounds: [
       [
         {
-          me: "It\u2019s been three weeks.",
-          reply: "Time is a construct, but I do see your point.",
+          me: "A song already? You don't even know me.",
+          reply: [
+            "Ah, but love strikes first and asks questions at breakfast! Though I've been up all night, so I'm not sure it's breakfast yet.",
+            "Tell me, what is your idea of a perfect first date? A joust? A midnight serenade? A feast where I carve the meat for you?",
+          ],
         },
         {
-          me: "No worries, what book?",
-          reply: "Aristotle. Don\u2019t leave. It gets better.",
+          me: "Sing me the first verse",
+
+          reply: [
+            "Gladly! 'O gentle match, thy profile shines like...' and then I ran out of ideas, so I started over. I'm told the second verse is stronger.",
+            "Tell me, what is your idea of a perfect first date? A joust? A midnight serenade? A feast where I carve the meat for you?",
+          ],
+        },
+        {
+          me: "Don't you ever sleep?",
+          reply: [
+            "Barely! I rest about as much as a nightingale.",
+            "Tell me, what is your idea of a perfect first date? A joust? A midnight serenade? A feast where I carve the meat for you?",
+          ],
         },
       ],
       [
         {
-          me: "What do you look for in a partner?",
-          reply: "Patience. Someone to share the books and the one candle.",
+          me: "Honestly? Coffee and a quiet walk.",
+          reply: [
+            "A quiet walk! I shall bring the flute only for the quiet parts. I promise to be silent for at least four minutes. Perhaps five.",
+          ],
         },
         {
-          me: "Do you have any money?",
-          reply:
-            "I spend it all on books and prayers for my friends\u2019 souls. So no.",
-        },
-      ],
-      [
-        {
-          me: "Coffee at the library?",
-          reply: "Quiet voices. And I\u2019ll bring the second candle.",
+          me: "A serenade sounds nice.",
+
+          reply: [
+            "Say no more! I know three songs, and one of them is almost finished. Moonlight, a balcony... I will find a balcony.",
+          ],
         },
         {
-          me: "I\u2019m not much of a reader.",
-          reply: "That\u2019s okay. I\u2019ll read to you.",
+          me: "Please don't joust on a first date.",
+          reply: [
+            "Not even a small one? A gentle joust? Very well. I'll leave my lance at home and bring only my charm, which is nearly as sharp.",
+          ],
         },
       ],
     ],
     close:
-      "Tuesday, after vespers. I\u2019ll write it on my hand so I don\u2019t forget.",
+      "I may be young, a little vain, and far too fond of embroidery, but I'd rather love too loudly than not at all. 💐",
   },
+  {
+    id: "knight",
+    name: "Knight",
+    color: "var(--color-10)",
+    location: "1 km away",
+    bio: "Brave, experienced, and prudent, sabi ni chaucer",
+    match: true,
+    open: "",
+    rounds: [
+      [
+        {
+          me: "",
+          reply: ["", ""],
+        },
+        {
+          me: "",
+          reply: ["", ""],
+        },
+        {
+          me: "",
+          reply: ["", ""],
+        },
+      ],
+      [
+        {
+          me: "",
+          reply: [""],
+        },
+        {
+          me: "",
+          reply: [""],
+        },
+        {
+          me: "",
+          reply: [""],
+        },
+      ],
+    ],
+    close: "",
+  },
+  {
+    id: "wife",
+    name: "Wife of Bath",
+    color: "var(--color-9)",
+    location: "1 km away",
+    bio: "yes i am a wife.",
+    match: true,
+    open: "",
+    rounds: [
+      [
+        {
+          me: "",
+          reply: ["", ""],
+        },
+        {
+          me: "",
+          reply: ["", ""],
+        },
+        {
+          me: "",
+          reply: ["", ""],
+        },
+      ],
+      [
+        {
+          me: "",
+          reply: [""],
+        },
+        {
+          me: "",
+          reply: [""],
+        },
+        {
+          me: "",
+          reply: [""],
+        },
+      ],
+    ],
+    close: "",
+  },
+  {
+    id: "pardoner",
+    name: "Pardoner",
+    color: "var(--color-7)",
+    location: "1 km away",
+    bio: "insert",
+    match: true,
+    open: "",
+    rounds: [
+      [
+        {
+          me: "",
+          reply: ["", ""],
+        },
+        {
+          me: "",
+          reply: ["", ""],
+        },
+        {
+          me: "",
+          reply: ["", ""],
+        },
+      ],
+      [
+        {
+          me: "",
+          reply: [""],
+        },
+        {
+          me: "",
+          reply: [""],
+        },
+        {
+          me: "",
+          reply: [""],
+        },
+      ],
+    ],
+    close: "",
+  },
+  {
+    id: "fiveworkers",
+    name: "Five Craft Workers",
+    color: "var(--color-3)",
+    location: "2 km away",
+    bio: "insert",
+    match: false,
+  },
+
   {
     id: "reeve",
     name: "Reeve",
@@ -179,135 +203,177 @@ export const CANDIDATES = [
   },
   {
     id: "clerk",
-    name: "Clerk",
+    name: "The Clerk",
+    age: "27",
     color: "var(--color-7)",
-    location: "1 km away",
-    bio: "Would rather be reading. Owns twenty books and one candle. Will reply eventually.",
+    location: "Loyola Heights, QC",
+    bio: "Perpetual philosophy student. I own twenty books of Aristotle, bound in black and red, and very little else: no fiddle, no fine robes, and a horse as thin as I am. Whatever coin my friends send goes to books and schooling, and I pray for their souls in return. I speak little, but when I do, I try to make it worth the wait. Gladly would I learn, and gladly would I teach. ",
+    lf: "Someone patient, loyal, and fond of a long story. Ask me about Griselda.",
     match: true,
-    open: "Hi. Sorry for the late reply. I was finishing a book. It was 600 pages.",
+    open: "Good day. I confess I am out of practice at this. Your message arrived in the middle of a very persuasive argument on logic, and I find I have lost my place. Hey there!",
     rounds: [
       [
         {
-          me: "It\u2019s been three weeks.",
-          reply: "Time is a construct, but I do see your point.",
+          me: "What are you reading right now?",
+          reply: [
+            "Aristotle, as ever. It is the one luxury I permit myself. I have no wish for a fiddle or a fine robe when I have the Philosopher for company.",
+            "Tell me, what do you value most in a person: wit, wealth, or constancy?",
+          ],
         },
         {
-          me: "No worries, what book?",
-          reply: "Aristotle. Don\u2019t leave. It gets better.",
+          me: "You don't say much, do you?",
+          reply: [
+            "I speak when there is something worth saying, and then I try to say it plainly. It is a poor habit for a dating app, I am told, but it saves time.",
+            "Tell me, what do you value most in a person: wit, wealth, or constancy?",
+          ],
+        },
+        {
+          me: "Your horse looks pretty skinny in your photo.",
+          reply: [
+            "He is, and he is my best friend. We are both underfed and rich in thoughts. He teaches me patience. I teach him nothing, as he cannot read.",
+            "Tell me, what do you value most in a person: wit, wealth, or constancy?",
+          ],
         },
       ],
       [
         {
-          me: "What do you look for in a partner?",
-          reply: "Patience. Someone to share the books and the one candle.",
+          me: "Constancy, definitely.",
+          reply: [
+            "A wise answer. I know a story of a woman named Griselda, who bore every trial her husband set before her without complaint. Some find it too much. I say it shows how far faithfulness may go, though I would never test anyone so.",
+          ],
         },
         {
-          me: "Do you have any money?",
-          reply:
-            "I spend it all on books and prayers for my friends\u2019 souls. So no.",
-        },
-      ],
-      [
-        {
-          me: "Coffee at the library?",
-          reply: "Quiet voices. And I\u2019ll bring the second candle.",
+          me: "Wit. I love a good conversation.",
+          reply: [
+            "Then we shall get on well. I love to learn and to teach in turn, and I offer syllogisms at no extra charge.",
+          ],
         },
         {
-          me: "I\u2019m not much of a reader.",
-          reply: "That\u2019s okay. I\u2019ll read to you.",
+          me: "Wealth, honestly.",
+          reply: [
+            "Ah. Then I fear my offer is a poor one: twenty books, a thin horse, and a prayer for you whenever I can spare one. But I promise it is sincere.",
+          ],
         },
       ],
     ],
     close:
-      "Tuesday, after vespers. I\u2019ll write it on my hand so I don\u2019t forget.",
+      "I own little and say less, but what I know I will gladly share, and what I promise I will keep.",
   },
   {
     id: "manoflaw",
-    name: "Man of Law",
+    name: "The Man of Law",
+    age: "52",
     color: "var(--color-7)",
-    location: "1 km away",
-    bio: "Would rather be reading. Owns twenty books and one candle. Will reply eventually.",
+    location: "Rockwell, Makati",
+    bio: "Careful, well-spoken, and in great demand. I know every case and statute back to Ferdinand Marcos' (not the junior’s) day, and I can draft a contract so airtight that no one can find fault with it. My property portfolio is impressive, and everything I buy is held outright, naturally. I look busier than I am, but I am very busy. Simple coat, striped belt.",
+    lf: "Someone who reads the fine print and appreciates a well-structured argument. Please note that I will read your terms and conditions.",
     match: true,
-    open: "Hi. Sorry for the late reply. I was finishing a book. It was 600 pages.",
+    open: "Good evening. Before we proceed, I should note that by matching, we have formed an informal understanding. I shall endeavor to make it a pleasant one.",
     rounds: [
       [
         {
-          me: "It\u2019s been three weeks.",
-          reply: "Time is a construct, but I do see your point.",
+          me: "Haha, are you always this formal?",
+          reply: [
+            "Always, though I'm told the effect is charming. I have drafted so many documents that I've forgotten how to speak without a clause. I'll try 'hello' and see how it goes. Hello.",
+            "May I ask what you are seeking? I find it saves a great deal of trouble to establish terms at the outset",
+          ],
         },
         {
-          me: "No worries, what book?",
-          reply: "Aristotle. Don\u2019t leave. It gets better.",
+          me: "What do you do for fun?",
+          reply: [
+            "I buy land. It is an excellent hobby, and I do it so quietly that nobody realizes how much I have bought.",
+            "May I ask what you are seeking? I find it saves a great deal of trouble to establish terms at the outset",
+          ],
+        },
+        {
+          me: "Do I need to sign something?",
+          reply: [
+            "Not yet, though I could draw up a mutual agreement within the hour. No one has ever found a flaw in my work, and I intend to keep it that way.",
+            "May I ask what you are seeking? I find it saves a great deal of trouble to establish terms at the outset",
+          ],
         },
       ],
       [
         {
-          me: "What do you look for in a partner?",
-          reply: "Patience. Someone to share the books and the one candle.",
+          me: "Just someone to talk to.",
+          reply: [
+            "A reasonable and clearly stated aim. I know many stories. Shall I tell you of Constance, a woman of great virtue, tested by storms, sea voyages, and some truly wicked mothers-in-law?",
+          ],
         },
         {
-          me: "Do you have any money?",
-          reply:
-            "I spend it all on books and prayers for my friends\u2019 souls. So no.",
-        },
-      ],
-      [
-        {
-          me: "Coffee at the library?",
-          reply: "Quiet voices. And I\u2019ll bring the second candle.",
+          me: "A long-term relationship.",
+          reply: [
+            "Excellent, I shall note it for the record. Long-term commitments are my specialty, though I suggest a probationary period of three dates before anything is put in writing.",
+          ],
         },
         {
-          me: "I\u2019m not much of a reader.",
-          reply: "That\u2019s okay. I\u2019ll read to you.",
+          me: "I'm not really sure yet.",
+          reply: [
+            "Perfectly acceptable. Ambiguity is the enemy of a contract, but a friend to romance, I'm told. We shall leave the matter open and revisit it when we both have more information.",
+          ],
         },
       ],
     ],
     close:
-      "Tuesday, after vespers. I\u2019ll write it on my hand so I don\u2019t forget.",
+      "Others may call me cautious, but I have never once regretted reading the fine print, and I suspect you are worth reading in full.",
   },
   {
     id: "merchant",
-    name: "Merchant",
+    name: "The Merchant",
+    age: "42",
     color: "var(--color-7)",
-    location: "1 km away",
-    bio: "pasok mga suki",
+    location: "Taft, Manila",
+    bio: "Forked beard, Flemish beaver hat, and boots clasped just so. I speak solemnly about my profits, which are considerable, thank you for asking. Currency exchange is my game, and nobody could tell I'm anything but flush. If you’re looking for a Splenda daddy, swipe right! Status: It’s complicated.",
+    lf: "Someone who appreciates a good deal and doesn't ask too many questions about my accounts.",
     match: true,
-    open: "Hi. Sorry for the late reply. I was finishing a book. It was 600 pages.",
+    open: "Ah, a match! A fine investment on both sides, I should say. Merchant, import and export, currency exchange, and general gentleman of means. Lovely hat, wouldn't you say?",
     rounds: [
       [
         {
-          me: "It\u2019s been three weeks.",
-          reply: "Time is a construct, but I do see your point.",
+          me: "Nice hat! Is that real vintage?",
+          reply: [
+            "Vintage! naturally. I wouldn't wear anything less. Appearance is half of business, and business is three-quarters of everything else.",
+            "Now tell me, are you the careful sort, or do you like to take a risk?",
+          ],
         },
         {
-          me: "No worries, what book?",
-          reply: "Aristotle. Don\u2019t leave. It gets better.",
+          me: "So what do you trade?",
+          reply: [
+            "A bit of everything: cloth, wool, and, my specialty, currency exchange. I could sell you shields at a very fair rate. I always speak of my gains, never my losses, for the sake of brevity.",
+            "Now tell me, are you the careful sort, or do you like to take a risk?",
+          ],
+        },
+        {
+          me: "Your profile says 'it's complicated'...",
+          reply: [
+            "Ah. Yes. I have been married scarcely two months, and I have learned more about my wife in sixty days than in all my years of trade. Let us speak of cheerier things, like interest rates.",
+            "Now tell me, are you the careful sort, or do you like to take a risk?",
+          ],
         },
       ],
       [
         {
-          me: "What do you look for in a partner?",
-          reply: "Patience. Someone to share the books and the one candle.",
+          me: "Careful. I like to save.",
+          reply: [
+            "Admirable! I do the same, and I speak of it constantly. Never mind that there are a few outstanding items on my ledger. A temporary matter.",
+          ],
         },
         {
-          me: "Do you have any money?",
-          reply:
-            "I spend it all on books and prayers for my friends\u2019 souls. So no.",
-        },
-      ],
-      [
-        {
-          me: "Coffee at the library?",
-          reply: "Quiet voices. And I\u2019ll bring the second candle.",
+          me: "I like a little risk.",
+          reply: [
+            "A kindred spirit! The sea is full of risk, and risk is only profit that hasn't shown up yet.",
+          ],
         },
         {
-          me: "I\u2019m not much of a reader.",
-          reply: "That\u2019s okay. I\u2019ll read to you.",
+          me: "Depends on the person.",
+          reply: [
+            "Wise. I have invested in the wrong party once or twice (my marriage, for instance), but this is no time for sad stories.",
+          ],
         },
       ],
     ],
     close:
-      "Tuesday, after vespers. I\u2019ll write it on my hand so I don\u2019t forget.",
+      "Nobody knows I'm in debt, since the hat does most of the work, but you make me think I'd rather be honest than impressive, which for me is a very risky investment.",
   },
   {
     id: "physician",
@@ -316,42 +382,38 @@ export const CANDIDATES = [
     location: "1 km away",
     bio: "Would rather be reading. Owns twenty books and one candle. Will reply eventually.",
     match: true,
-    open: "Hi. Sorry for the late reply. I was finishing a book. It was 600 pages.",
+    open: "",
     rounds: [
       [
         {
-          me: "It\u2019s been three weeks.",
-          reply: "Time is a construct, but I do see your point.",
+          me: "",
+          reply: ["", ""],
         },
         {
-          me: "No worries, what book?",
-          reply: "Aristotle. Don\u2019t leave. It gets better.",
-        },
-      ],
-      [
-        {
-          me: "What do you look for in a partner?",
-          reply: "Patience. Someone to share the books and the one candle.",
+          me: "",
+          reply: ["", ""],
         },
         {
-          me: "Do you have any money?",
-          reply:
-            "I spend it all on books and prayers for my friends\u2019 souls. So no.",
+          me: "",
+          reply: ["", ""],
         },
       ],
       [
         {
-          me: "Coffee at the library?",
-          reply: "Quiet voices. And I\u2019ll bring the second candle.",
+          me: "",
+          reply: [""],
         },
         {
-          me: "I\u2019m not much of a reader.",
-          reply: "That\u2019s okay. I\u2019ll read to you.",
+          me: "",
+          reply: [""],
+        },
+        {
+          me: "",
+          reply: [""],
         },
       ],
     ],
-    close:
-      "Tuesday, after vespers. I\u2019ll write it on my hand so I don\u2019t forget.",
+    close: "",
   },
   {
     id: "canon",
@@ -368,42 +430,38 @@ export const CANDIDATES = [
     location: "1 km away",
     bio: "Would rather be reading. Owns twenty books and one candle. Will reply eventually.",
     match: true,
-    open: "Hi. Sorry for the late reply. I was finishing a book. It was 600 pages.",
+    open: "",
     rounds: [
       [
         {
-          me: "It\u2019s been three weeks.",
-          reply: "Time is a construct, but I do see your point.",
+          me: "",
+          reply: ["", ""],
         },
         {
-          me: "No worries, what book?",
-          reply: "Aristotle. Don\u2019t leave. It gets better.",
-        },
-      ],
-      [
-        {
-          me: "What do you look for in a partner?",
-          reply: "Patience. Someone to share the books and the one candle.",
+          me: "",
+          reply: ["", ""],
         },
         {
-          me: "Do you have any money?",
-          reply:
-            "I spend it all on books and prayers for my friends\u2019 souls. So no.",
+          me: "",
+          reply: ["", ""],
         },
       ],
       [
         {
-          me: "Coffee at the library?",
-          reply: "Quiet voices. And I\u2019ll bring the second candle.",
+          me: "",
+          reply: [""],
         },
         {
-          me: "I\u2019m not much of a reader.",
-          reply: "That\u2019s okay. I\u2019ll read to you.",
+          me: "",
+          reply: [""],
+        },
+        {
+          me: "",
+          reply: [""],
         },
       ],
     ],
-    close:
-      "Tuesday, after vespers. I\u2019ll write it on my hand so I don\u2019t forget.",
+    close: "",
   },
   {
     id: "unsure",
@@ -412,42 +470,38 @@ export const CANDIDATES = [
     location: "1 km away",
     bio: "Would rather be reading. Owns twenty books and one candle. Will reply eventually.",
     match: true,
-    open: "Hi. Sorry for the late reply. I was finishing a book. It was 600 pages.",
+    open: "",
     rounds: [
       [
         {
-          me: "It\u2019s been three weeks.",
-          reply: "Time is a construct, but I do see your point.",
+          me: "",
+          reply: ["", ""],
         },
         {
-          me: "No worries, what book?",
-          reply: "Aristotle. Don\u2019t leave. It gets better.",
-        },
-      ],
-      [
-        {
-          me: "What do you look for in a partner?",
-          reply: "Patience. Someone to share the books and the one candle.",
+          me: "",
+          reply: ["", ""],
         },
         {
-          me: "Do you have any money?",
-          reply:
-            "I spend it all on books and prayers for my friends\u2019 souls. So no.",
+          me: "",
+          reply: ["", ""],
         },
       ],
       [
         {
-          me: "Coffee at the library?",
-          reply: "Quiet voices. And I\u2019ll bring the second candle.",
+          me: "",
+          reply: [""],
         },
         {
-          me: "I\u2019m not much of a reader.",
-          reply: "That\u2019s okay. I\u2019ll read to you.",
+          me: "",
+          reply: [""],
+        },
+        {
+          me: "",
+          reply: [""],
         },
       ],
     ],
-    close:
-      "Tuesday, after vespers. I\u2019ll write it on my hand so I don\u2019t forget.",
+    close: "",
   },
 ];
 

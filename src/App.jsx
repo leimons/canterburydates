@@ -36,7 +36,7 @@ export default function App() {
       return dir === "left" && c.match ? [...rest, id] : rest;
     });
     if (dir === "right" && c.match) {
-      setMatches((m) => [...m, id]);
+      setMatches((m) => [id, ...m]); // <-- changed from [...m, id]
       setChats((s) => ({
         ...s,
         [id]: { msgs: [{ from: "them", text: c.open }], round: 0 },
@@ -51,8 +51,12 @@ export default function App() {
   const choose = (id, opt) => {
     const c = byId[id];
     const round = chats[id].round;
+    const isLastRound = round + 1 === c.rounds.length;
+    const replies = Array.isArray(opt.reply) ? opt.reply : [opt.reply];
+
     const add = (m) =>
       setChats((s) => ({ ...s, [id]: { ...s[id], msgs: [...s[id].msgs, m] } }));
+
     setChats((s) => ({
       ...s,
       [id]: {
@@ -60,16 +64,29 @@ export default function App() {
         round: round + 1,
       },
     }));
+
     setTyping(id);
-    setTimeout(() => {
-      add({ from: "them", text: opt.reply });
-      if (round + 1 === c.rounds.length) {
-        setTimeout(() => {
-          add({ from: "them", text: c.close });
-          setTyping(null);
-        }, 1000);
-      } else setTyping(null);
-    }, 1000);
+
+    replies.forEach((text, idx) => {
+      setTimeout(
+        () => {
+          add({ from: "them", text });
+
+          // Once the last reply bubble is sent, either send c.close or stop typing
+          if (idx === replies.length - 1) {
+            if (isLastRound) {
+              setTimeout(() => {
+                add({ from: "them", text: c.close });
+                setTyping(null);
+              }, 1000);
+            } else {
+              setTyping(null);
+            }
+          }
+        },
+        1000 * (idx + 1),
+      );
+    });
   };
 
   // --- which page to show --- //

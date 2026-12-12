@@ -38,7 +38,7 @@ export default function DatingPage({
 
       {/* --- card area: change max-w-3xl / max-h-[38rem] to resize the cards --- */}
       <div className="grid min-h-0 flex-1 place-items-center px-4 py-3 sm:px-8">
-        <div className="relative h-full max-h-[32rem] w-full max-w-3xl">
+        <div className="relative h-full w-full max-w-4xl md:max-h-[32rem]">
           {!top && (
             <div className="grid h-full place-items-center text-center text-[color:var(--text-muted)]">
               <div>

@@ -82,7 +82,7 @@ export default function ConversationPage({
           ))}
           {done && (
             <p className="text-center text-sm text-[color:var(--text-muted)]">
-              ayaw nya sayo. hanap ka pa
+              The communyng is ended. Speke with mo peple.
             </p>
           )}
         </div>

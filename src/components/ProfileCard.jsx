@@ -77,9 +77,10 @@ export default function ProfileCard({ c, fly, onSwipe }) {
         className="absolute inset-0 hidden h-full w-full object-fill md:block"
       />
 
-      <div className="absolute inset-0 grid grid-rows-[3fr_2fr] md:grid-cols-[3fr_2fr] md:grid-rows-1">
+      <div className="absolute inset-0 grid grid-rows-[1fr_1fr] md:grid-cols-[3fr_2fr] md:grid-rows-1">
+        {/* ---------- LEFT: photo, with name / age / location over a fade ---------- */}
         <div
-          className="min-h-0 overflow-hidden md:min-w-0"
+          className="relative min-h-0 overflow-hidden md:min-w-0"
           style={{ background: c.color }}
         >
           {c.image ? (
@@ -94,29 +95,47 @@ export default function ProfileCard({ c, fly, onSwipe }) {
               {c.emoji}
             </div>
           )}
+
+          {/* dark fade + name block, pinned to the bottom of the photo */}
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-5 pb-4 pt-20 text-[color:var(--text)] md:px-8 md:pb-6">
+            <h3 className="font-display text-3xl leading-tight md:text-5xl">
+              {c.name}
+              {c.age && `, ${c.age}`}
+            </h3>
+            {(c.location ?? c.distance) && (
+              <span className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-sm backdrop-blur-sm md:text-base">
+                📍 {c.location ?? c.distance}
+              </span>
+            )}
+          </div>
         </div>
 
-        <div className="flex min-h-0 flex-col justify-center px-6 py-4 md:min-w-0 md:py-8 md:pl-8 md:pr-16">
-          <h3 className="font-display text-2xl md:text-3xl font-bold">
-            {c.name}
-            {c.age && `, ${c.age}`}
-          </h3>
-          {(c.job || c.location) && (
-            <p className="text-sm">
-              {[c.job, c.location].filter(Boolean).join(" · ")}
+        {/* ---------- RIGHT: bio + LF ---------- */}
+        <div className="flex min-h-0 flex-col justify-center px-6 py-4 md:min-w-0 md:py-8 md:pl-8 md:pr-8">
+          <h4 className="font-display shrink-0 text-xl md:text-2xl">Of me</h4>
+
+          {/* bio scrolls on its own if it's long */}
+          <div className="mt-2 min-h-0 overflow-y-auto pr-1">
+            <p className="text-[0.75rem] leading-5 text-[color:var(--color-3)] md:text-[0.875rem] md:leading-6">
+              {c.bio}
             </p>
-          )}
-          <p className="mt-2 leading-relaxed text-xs md:text-base">{c.bio}</p>
+          </div>
+
+          {/* LF */}
           {c.lf && (
-            <p className="mt-3 text-sm">
-              <span className="font-display text-base font-bold">LF:</span>{" "}
-              {c.lf}
-            </p>
+            <div className="mt-auto shrink-0 rounded-lg border-l-4 border-[color:var(--color-10)] bg-black/5 px-3 py-2 md:px-4 md:py-2.5">
+              <p className="font-display text-sm font-bold leading-none text-[color:var(--color-10)] md:text-base">
+                Sekyng for:
+              </p>
+              <p className="mt-1 text-xs italic leading-snug md:text-sm">
+                {c.lf}
+              </p>
+            </div>
           )}
         </div>
       </div>
 
-      {/* --- swipes --- */}
+      {/* --- swipes 
       <span
         className="absolute left-12 top-8 rounded-lg border-2 border-[color:var(--color-9)] px-3 py-1 text-xl font-bold text-[color:var(--color-9)] md:left-28 md:top-16"
         style={{ opacity: Math.max(0, dx / 100) }}
@@ -128,7 +147,7 @@ export default function ProfileCard({ c, fly, onSwipe }) {
         style={{ opacity: Math.max(0, -dx / 100) }}
       >
         Pass
-      </span>
+      </span>--- */}
     </article>
   );
 }
