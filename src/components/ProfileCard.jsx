@@ -1,20 +1,13 @@
 // ============================================================
-// COMPONENT: ProfileCard (one swipeable card)
-//   - c       -> candidate (see data.js)
-//   - fly     -> null | 'left' | 'right' (button-triggered swipe)
-//   - onSwipe -> called with 'left' | 'right' after a drag
-// The card is an image frame (mobile / desktop) with the picture and
-// text on top. Rounded corners come from rounded-3xl + overflow-hidden.
-// Mobile: top 60% photo edge to edge, bottom 40% description.
-// Desktop: left 60% photo edge to edge, right 40% description.
+// profiles of the people
 // ============================================================
 import { useState, useRef } from "react";
 import cardMobile from "../assets/card-mobile.jpg";
 import cardDesktop from "../assets/card-desktop.jpg";
 
-const THRESHOLD = 60; // px of drag that counts as a swipe
-const FLICK_MIN = 25; // a quick flick only needs this much...
-const FLICK_SPEED = 0.4; // ...at this speed (px per ms)
+const THRESHOLD = 60;
+const FLICK_MIN = 25;
+const FLICK_SPEED = 0.4;
 
 export default function ProfileCard({ c, fly, onSwipe }) {
   const [dx, setDx] = useState(0);
@@ -26,7 +19,7 @@ export default function ProfileCard({ c, fly, onSwipe }) {
   const x = fly ? (fly === "right" ? 1400 : -1400) : dx;
   const tilt = Math.max(-25, Math.min(25, x / 20));
 
-  // --- Drag handling ---
+  // --- drag handling ---
   const onDown = (e) => {
     startX.current = e.clientX;
     startT.current = Date.now();
@@ -71,7 +64,6 @@ export default function ProfileCard({ c, fly, onSwipe }) {
       }}
       className="absolute inset-0 cursor-grab select-none overflow-hidden rounded-3xl bg-[color:var(--color-1)] text-[color:var(--bg)] shadow-2xl active:cursor-grabbing"
     >
-      {/* --- Card image: mobile below 768px, desktop from 768px up --- */}
       <img
         src={cardMobile}
         alt=""
@@ -85,11 +77,7 @@ export default function ProfileCard({ c, fly, onSwipe }) {
         className="absolute inset-0 hidden h-full w-full object-fill md:block"
       />
 
-      {/* --- Content on top ---
-          Mobile: 2-row grid, 3fr photo : 2fr text = 60% / 40% top-to-bottom.
-          Desktop: 2-column grid, 3fr photo : 2fr text = 60% / 40% left-to-right. */}
       <div className="absolute inset-0 grid grid-rows-[3fr_2fr] md:grid-cols-[3fr_2fr] md:grid-rows-1">
-        {/* Picture (top 60% on mobile, left 60% on desktop) */}
         <div
           className="min-h-0 overflow-hidden md:min-w-0"
           style={{ background: c.color }}
@@ -108,37 +96,35 @@ export default function ProfileCard({ c, fly, onSwipe }) {
           )}
         </div>
 
-        {/* Text (bottom 40% on mobile, right 40% on desktop) */}
         <div className="flex min-h-0 flex-col justify-center px-6 py-4 md:min-w-0 md:py-8 md:pl-8 md:pr-16">
-          <h3 className="font-display text-3xl md:text-4xl">
-            {c.name}, {c.age}
+          <h3 className="font-display text-2xl md:text-3xl font-bold">
+            {c.name}
+            {c.age && `, ${c.age}`}
           </h3>
-          <p className="text-sm">
-            {c.job}, {c.distance}
-          </p>
-          <p className="mt-2 leading-relaxed md:text-base">{c.bio}</p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {c.tags.map((t) => (
-              <span
-                key={t}
-                className="rounded-full border border-[color:var(--color-7)] px-3 py-1 text-sm"
-              >
-                {t}
-              </span>
-            ))}
-          </div>
+          {(c.job || c.location) && (
+            <p className="text-sm">
+              {[c.job, c.location].filter(Boolean).join(" · ")}
+            </p>
+          )}
+          <p className="mt-2 leading-relaxed text-xs md:text-base">{c.bio}</p>
+          {c.lf && (
+            <p className="mt-3 text-sm">
+              <span className="font-display text-base font-bold">LF:</span>{" "}
+              {c.lf}
+            </p>
+          )}
         </div>
       </div>
 
-      {/* --- Swipe stamps --- */}
+      {/* --- swipes --- */}
       <span
-        className="absolute left-8 top-8 rounded-lg border-2 border-[color:var(--color-9)] px-3 py-1 text-xl font-bold text-[color:var(--color-9)] md:left-28 md:top-16"
+        className="absolute left-12 top-8 rounded-lg border-2 border-[color:var(--color-9)] px-3 py-1 text-xl font-bold text-[color:var(--color-9)] md:left-28 md:top-16"
         style={{ opacity: Math.max(0, dx / 100) }}
       >
         Match?
       </span>
       <span
-        className="absolute right-8 top-8 rounded-lg border-2 border-[color:var(--color-10)] px-3 py-1 text-xl font-bold text-[color:var(--color-10)] md:right-24 md:top-16"
+        className="absolute right-12 top-8 rounded-lg border-2 border-[color:var(--color-10)] px-3 py-1 text-xl font-bold text-[color:var(--color-10)] md:right-24 md:top-16"
         style={{ opacity: Math.max(0, -dx / 100) }}
       >
         Pass

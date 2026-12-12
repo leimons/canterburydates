@@ -11,3 +11,30 @@ export default function Panel({ children }) {
     </div>
   );
 }
+
+export function PanelHeader({ title, onBack, avatar }) {
+  return (
+    // 3 columns: Back | avatar + title (truly centered) | empty spacer
+    <header className="mb-3 grid shrink-0 grid-cols-[1fr_auto_1fr] items-center gap-3 border-b border-[color:var(--panel-line)] pb-3">
+      {/* --- Left: back button --- */}
+      <div className="justify-self-start">
+        <button
+          onClick={onBack}
+          className="rounded-full px-3 py-1 hover:bg-[color:var(--surface)]"
+        >
+          ‹ Back
+        </button>
+      </div>
+
+      {/* --- Center: avatar + name, lined up on the same midline --- */}
+      <div className="flex items-center justify-center gap-3">
+        <h2 className="font-display whitespace-nowrap pt-1 text-xl leading-none sm:text-2xl">
+          {title}
+        </h2>
+      </div>
+
+      {/* --- Right: empty, keeps the center column centered --- */}
+      <div />
+    </header>
+  );
+}

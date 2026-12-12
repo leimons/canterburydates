@@ -1,7 +1,5 @@
 // ============================================================
-// PAGE 2: Dating (the swipe deck)
-//   deck -> candidate ids (first = top card)   onSwipe(id, dir)
-//   inboxCount / onOpenInbox -> inbox button   toast -> short message
+// datepage
 // ============================================================
 import { useState } from "react";
 import { byId } from "../data";
@@ -15,8 +13,8 @@ export default function DatingPage({
   onOpenInbox,
   toast,
 }) {
-  const [fly, setFly] = useState(null); // direction while the card flies off
-  const [turn, setTurn] = useState(0); // changes the card's key so it resets
+  const [fly, setFly] = useState(null); // direction card
+  const [turn, setTurn] = useState(0); // change card key
   const top = byId[deck[0]];
   const next = byId[deck[1]];
 
@@ -38,7 +36,7 @@ export default function DatingPage({
         right={<InboxButton count={inboxCount} onClick={onOpenInbox} />}
       />
 
-      {/* --- Card area: change max-w-3xl / max-h-[38rem] to resize the cards --- */}
+      {/* --- card area: change max-w-3xl / max-h-[38rem] to resize the cards --- */}
       <div className="grid min-h-0 flex-1 place-items-center px-4 py-3 sm:px-8">
         <div className="relative h-full max-h-[32rem] w-full max-w-3xl">
           {!top && (
@@ -60,7 +58,7 @@ export default function DatingPage({
         </div>
       </div>
 
-      {/* --- Pass / Like buttons --- */}
+      {/* --- pass / like buttons --- */}
       {top && (
         <div className="mb-5 flex shrink-0 justify-center gap-8">
           <button

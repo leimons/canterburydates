@@ -1,11 +1,9 @@
 // ============================================================
-// PAGE 4: Conversation (one scripted chat) in a floating Panel
-//   c -> candidate   chat -> { msgs, round }   typing -> bool
-//   onChoose(option)   onBack -> to Inbox
+// convopage
 // ============================================================
 import { useRef, useEffect } from "react";
 import Nav from "../components/Nav";
-import Panel from "../components/Panel";
+import Panel, { PanelHeader } from "../components/Panel";
 
 export default function ConversationPage({
   c,
@@ -25,8 +23,30 @@ export default function ConversationPage({
 
   return (
     <main className="flex h-full flex-col overflow-hidden">
-      <Nav title={c.name} onBack={onBack} />
+      {/* Nav is the same on every page now (no back button) */}
+      <Nav title="Canterbury" />
       <Panel>
+        <PanelHeader
+          onBack={onBack}
+          title={c.name}
+          avatar={
+            <span
+              className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-full text-xl"
+              style={{ background: c.color }}
+            >
+              {c.image ? (
+                <img
+                  src={c.image}
+                  alt={c.name}
+                  className="h-full w-full object-cover object-top"
+                />
+              ) : (
+                c.emoji
+              )}
+            </span>
+          }
+        />
+
         {/* --- Message list --- */}
         <div className="min-h-0 flex-1 space-y-2 overflow-y-auto pb-3">
           {chat.msgs.map((m, i) => (

@@ -1,6 +1,5 @@
 /* ============================================================
-   PALETTE + GLOBAL STYLES (imported in main.jsx after index.css)
-   1) fonts  2) palette  3) roles  4) reset
+   global styling
    ============================================================ */
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=IM+Fell+English&display=swap");
 
@@ -17,42 +16,41 @@
   --color-9: #5e6859;
   --color-10: #c14826;
 
-  /* --- Roles (what the site actually uses; re-theme here) --- */
-  --bg: var(--color-6); /* page background colour */
-  --text: var(--color-2); /* main text */
-  --gold: var(--color-8); /* primary buttons, your chat bubbles */
-  --gold-hover: var(--color-1);
-  --love: var(--color-10); /* heart button */
+  /* --- importants --- */
 
-  /* --- Tints (change the % to fade) --- */
-  --overlay: color-mix(
-    in srgb,
-    var(--color-6) 45%,
-    transparent
-  ); /* dark tint over the background image */
+  /* page background colour */
+  --bg: var(--color-6);
+
+  /* main text */
+  --text: var(--color-2);
+
+  /* primary buttons, your chat bubbles */
+  --gold: var(--color-8);
+  --gold-hover: var(--color-1);
+
+  /* heart button */
+  --love: var(--color-10);
+
+  /* --- tints --- */
+  --overlay: color-mix(in srgb, var(--color-6) 45%, transparent);
+
+  /* dark tint over the background image */
   --nav: color-mix(in srgb, var(--color-6) 75%, transparent); /* top bar */
-  --panel: color-mix(
-    in srgb,
-    var(--color-5) 80%,
-    transparent
-  ); /* inbox + chat panel */
-  --panel-line: color-mix(
-    in srgb,
-    var(--color-2) 30%,
-    transparent
-  ); /* thin outlines */
-  --surface: color-mix(
-    in srgb,
-    var(--color-2) 40%,
-    transparent
-  ); /* rows, bubbles, buttons */
+  --panel: color-mix(in srgb, var(--color-5) 80%, transparent);
+
+  /* inbox + chat panel */
+  --panel-line: color-mix(in srgb, var(--color-2) 30%, transparent);
+
+  /* thin outlines */
+  --surface: color-mix(in srgb, var(--color-2) 40%, transparent);
+
+  /* rows, bubbles, buttons */
   --surface-hover: color-mix(in srgb, var(--color-2) 20%, transparent);
   --surface-strong: color-mix(in srgb, var(--color-2) 30%, transparent);
   --text-muted: color-mix(in srgb, var(--color-2) 70%, transparent);
   --gold-soft: color-mix(in srgb, var(--color-8) 15%, transparent);
 }
 
-/* --- Reset: removes the default Vite template styling --- */
 html,
 body,
 #root {
@@ -71,7 +69,6 @@ body {
   font-family: "DM Sans", sans-serif;
 }
 
-/* Heading font: use className="font-display" */
 .font-display {
   font-family: "IM Fell English", serif;
 }

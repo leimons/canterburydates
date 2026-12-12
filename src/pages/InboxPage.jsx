@@ -1,24 +1,27 @@
 // ============================================================
-// PAGE 3: Inbox (list of matches) in a floating Panel
-//   matches -> ids   chats -> { [id]: { msgs, round } }
+// inboxpage
 // ============================================================
 import { byId } from "../data";
 import Nav from "../components/Nav";
-import Panel from "../components/Panel";
+import Panel, { PanelHeader } from "../components/Panel";
 
 export default function InboxPage({ matches, chats, onOpenChat, onBack }) {
   return (
     <main className="flex h-full flex-col overflow-hidden">
-      <Nav title="Inbox" onBack={onBack} />
+      {/* Nav is the same on every page now (no back button) */}
+      <Nav title="Canterbury" />
       <Panel>
-        {/* --- Empty state --- */}
+        {/* --- Header: back button + title --- */}
+        <PanelHeader onBack={onBack} title="Inbox" />
+
+        {/* --- empty --- */}
         {matches.length === 0 && (
           <p className="m-auto text-center text-[color:var(--text-muted)]">
             Noon ysene. Kepe on fyndynge.
           </p>
         )}
 
-        {/* --- Conversation list --- */}
+        {/* --- conversation list --- */}
         <ul className="min-h-0 flex-1 space-y-2 overflow-y-auto overflow-x-hidden">
           {matches.map((id) => {
             const c = byId[id];

@@ -1,22 +1,14 @@
-// ============================================================
-// APP: state + page switching + site background
-// Flow: Intro -> Dating -> (match) Conversation -> Inbox -> Dating
-//   view    which page is showing
-//   deck    candidate ids still to swipe (first = top card)
-//   matches ids you've matched with
-//   chats   { [id]: { msgs, round } } conversation progress
-// ============================================================
 import { useState } from "react";
 import { CANDIDATES, byId } from "./data";
-import background from "./assets/background.jpg"; // <- your background image
+import background from "./assets/background.jpg";
 import IntroPage from "./pages/IntroPage";
 import DatingPage from "./pages/DatingPage";
 import InboxPage from "./pages/InboxPage";
 import ConversationPage from "./pages/ConversationPage";
 
 export default function App() {
-  // --- State ---
-  const [view, setView] = useState({ name: "intro" }); // intro | dating | inbox | chat (+ id)
+  // --- state --- //
+  const [view, setView] = useState({ name: "intro" });
   const [leaving, setLeaving] = useState(false);
   const [deck, setDeck] = useState(CANDIDATES.map((c) => c.id));
   const [matches, setMatches] = useState([]);
@@ -29,13 +21,13 @@ export default function App() {
     setTimeout(() => setToast(""), 2500);
   };
 
-  // --- Intro: fade out, then go to dating ---
+  // --- intro --- //
   const start = () => {
     setLeaving(true);
     setTimeout(() => setView({ name: "dating" }), 600);
   };
 
-  // --- Dating: handle a swipe ---
+  // --- swipe handling --- //
   const swipe = (id, dir) => {
     const c = byId[id];
     // matchable + rejected -> back of the pile; everyone else leaves the deck
@@ -55,8 +47,7 @@ export default function App() {
     }
   };
 
-  // --- Conversation: user picks a reply ---
-  // Messages per chat: 1 opener + 3 x (pick + reply) + 1 closer = 8 (max 10)
+  // --- convo reply pick --- //
   const choose = (id, opt) => {
     const c = byId[id];
     const round = chats[id].round;
@@ -81,7 +72,7 @@ export default function App() {
     }, 1000);
   };
 
-  // --- Which page to show ---
+  // --- which page to show --- //
   let page;
   if (view.name === "intro")
     page = <IntroPage leaving={leaving} onStart={start} />;
@@ -115,7 +106,7 @@ export default function App() {
       />
     );
 
-  // --- Site background (image + dark tint), behind every page ---
+  // --- site bg--- //
   return (
     <div
       className="h-[100dvh] w-full overflow-hidden bg-cover bg-center"

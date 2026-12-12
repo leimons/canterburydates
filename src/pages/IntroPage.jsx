@@ -1,5 +1,5 @@
 // ============================================================
-// landing page
+// intropage
 // ============================================================
 export default function IntroPage({ leaving, onStart }) {
   return (
