@@ -198,7 +198,7 @@ export const CANDIDATES = [
     name: "Reeve",
     color: "var(--color-3)",
     location: "2 km away",
-    bio: "Will headbutt a door off its hinges. Bagpipes at parties. Do not ask about the carpenter story.",
+    bio: "insert.",
     match: false,
   },
   {
@@ -380,7 +380,7 @@ export const CANDIDATES = [
     name: "Physician",
     color: "var(--color-7)",
     location: "1 km away",
-    bio: "Would rather be reading. Owns twenty books and one candle. Will reply eventually.",
+    bio: "insert",
     match: true,
     open: "",
     rounds: [
@@ -420,7 +420,7 @@ export const CANDIDATES = [
     name: "Canon",
     color: "var(--color-4)",
     location: "4 km away",
-    bio: 'Knows things about you. Garlic breath, strong opinions, and a very flexible definition of "fine".',
+    bio: "insert",
     match: false,
   },
   {
@@ -428,7 +428,7 @@ export const CANDIDATES = [
     name: "Franklin",
     color: "var(--color-7)",
     location: "1 km away",
-    bio: "Would rather be reading. Owns twenty books and one candle. Will reply eventually.",
+    bio: "insert",
     match: true,
     open: "",
     rounds: [
@@ -468,7 +468,7 @@ export const CANDIDATES = [
     name: "Unsure",
     color: "var(--color-7)",
     location: "1 km away",
-    bio: "Would rather be reading. Owns twenty books and one candle. Will reply eventually.",
+    bio: "insert",
     match: true,
     open: "",
     rounds: [
