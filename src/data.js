@@ -496,6 +496,7 @@ export const CANDIDATES = [
           ],
         },
       ],
+
       [
         {
           me: "Yes, I am interested in getting to know you more!",
@@ -540,6 +541,16 @@ export const CANDIDATES = [
       "I am more than excited to tell you more, but I do hope you stay beyond whatever you already know now.",
       "I promise that I am worth your every while.",
     ],
+  },
+  {
+    id: "tapicer",
+    name: "The Tapicer",
+    age: "45",
+    color: "var(--color-3)",
+    location: "Los Baños, Laguna",
+    bio: "I believe that art is best appreciated by looking at the intricate details.",
+    lf: "Someone who likes tapestries and is willing to listen to me yap about them.",
+    match: false,
   },
 
   {

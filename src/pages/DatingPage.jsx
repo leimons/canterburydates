@@ -80,7 +80,7 @@ export default function DatingPage({
 
       {/* --- toast --- */}
       {toast && (
-        <div className="fixed bottom-24 left-1/2 z-50 w-max max-w-[90vw] -translate-x-1/2 rounded-full bg-[color:var(--text)] px-5 py-2 text-center text-[color:var(--bg)] shadow-lg">
+        <div className="pointer-events-none fixed top-22 left-1/2 z-50 w-max max-w-[90vw] -translate-x-1/2 rounded-full border-2 border-[color:var(--gold)] bg-[color:var(--text)] px-5 py-2.5 text-center text-[color:var(--bg)] shadow-xl sm:top-auto sm:bottom-24">
           {toast}
         </div>
       )}
