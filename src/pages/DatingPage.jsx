@@ -42,11 +42,11 @@ export default function DatingPage({
           {!top && (
             <div className="grid h-full place-items-center text-center text-[color:var(--text-muted)]">
               <div>
-                <p className="font-display text-3xl text-[color:var(--text)]">
-                  No one left on the road
+                <p className="sigItems text-3xl text-[color:var(--text)]">
+                  No man lefte on the wey.
                 </p>
                 <p className="mt-2">
-                  Check your inbox for the ones who said yes.
+                  Loke in thyne in-box for hem that ben interessed.
                 </p>
               </div>
             </div>
