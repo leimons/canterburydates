@@ -47,19 +47,28 @@ export default function ConversationPage({
               </span>
             }
           />
-          <div className="min-h-0 flex-1 space-y-2 overflow-y-auto pb-3">
-            {chat.msgs.map((m, i) => (
-              <div
-                key={i}
-                className={`flex ${m.from === "me" ? "justify-end" : "justify-start"}`}
-              >
+                    <div className="min-h-0 flex-1 space-y-2 overflow-y-auto pb-3">
+            {chat.msgs.map((m, i) =>
+              m.from === "system" ? (
                 <p
-                  className={`max-w-[85%] wrap-break-word rounded-2xl px-4 py-2 sm:max-w-[75%] ${m.from === "me" ? "bg-(--gold) text-(--color-6)" : "bg-(--surface) text-(--color-6)"}`}
+                  key={i}
+                  className="py-1 text-center text-xs italic text-(--text-muted)"
                 >
                   {m.text}
                 </p>
-              </div>
-            ))}
+              ) : (
+                <div
+                  key={i}
+                  className={`flex ${m.from === "me" ? "justify-end" : "justify-start"}`}
+                >
+                  <p
+                    className={`max-w-[85%] wrap-break-word rounded-2xl px-4 py-2 sm:max-w-[75%] ${m.from === "me" ? "bg-(--gold) text-(--color-6)" : "bg-(--surface) text-(--color-6)"}`}
+                  >
+                    {m.text}
+                  </p>
+                </div>
+              ),
+            )}
             {typing && (
               <p className="text-sm text-(--text-muted)">{c.name} is typing…</p>
             )}
