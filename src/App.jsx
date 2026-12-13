@@ -64,7 +64,7 @@ export default function App() {
     }
   };
 
-  // --- convo reply pick --- //
+    // --- convo reply pick --- //
   const choose = (id, opt) => {
     const c = byId[id];
     const round = chats[id].round;
@@ -86,6 +86,34 @@ export default function App() {
       },
     }));
 
+    const playClose = () => {
+      const finalClose = opt.close ?? c.close;
+      if (!finalClose) {
+        setTyping(null);
+        return;
+      }
+      const closeMsgs = Array.isArray(finalClose) ? finalClose : [finalClose];
+      closeMsgs.forEach((item, cIdx) => {
+        setTimeout(
+          () => {
+            add(
+              typeof item === "string"
+                ? { from: "them", text: item }
+                : item,
+            );
+            if (cIdx === closeMsgs.length - 1) setTyping(null);
+          },
+          1000 * (cIdx + 1),
+        );
+      });
+    };
+
+    if (replies.length === 0) {
+      if (isLastRound) playClose();
+      else setTyping(null);
+      return;
+    }
+
     setTyping(id);
 
     replies.forEach((text, idx) => {
@@ -96,23 +124,7 @@ export default function App() {
           // Once the last reply bubble is sent, handle close or next round's `pre` message
           if (idx === replies.length - 1) {
             if (isLastRound) {
-              const finalClose = opt.close ?? c.close;
-              if (finalClose) {
-                const closeMsgs = Array.isArray(finalClose)
-                  ? finalClose
-                  : [finalClose];
-                closeMsgs.forEach((closeText, cIdx) => {
-                  setTimeout(
-                    () => {
-                      add({ from: "them", text: closeText });
-                      if (cIdx === closeMsgs.length - 1) setTyping(null);
-                    },
-                    1000 * (cIdx + 1),
-                  );
-                });
-              } else {
-                setTyping(null);
-              }
+              playClose();
             } else {
               const nextPre = getPreMsgs(c, round + 1);
               if (nextPre.length) {
