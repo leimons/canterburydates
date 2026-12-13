@@ -65,7 +65,7 @@ export const CANDIDATES = [
       "I may be young, a little vain, and far too fond of embroidery, but I'd rather love too loudly than not at all. 💐",
   },
   {
-    id: "wife",
+    id: "wifeofbath",
     name: "The Wife of Bath",
     age: "50",
     color: "var(--color-9)",
@@ -696,5 +696,6 @@ export const CANDIDATES = [
 // lookup
 export const byId = Object.fromEntries(CANDIDATES.map((c) => [c.id, c]));
 CANDIDATES.forEach((c) => {
-  c.image = photos[`./assets/set1/${c.id}.jpg`];
+  c.image =
+    photos[`./assets/set1/${c.id}.jpg`] ?? photos[`./assets/set1/${c.id}.JPG`];
 });
