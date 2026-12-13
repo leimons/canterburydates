@@ -36,10 +36,14 @@ export default function App() {
       return dir === "left" && c.match ? [...rest, id] : rest;
     });
     if (dir === "right" && c.match) {
-      setMatches((m) => [id, ...m]); // <-- changed from [...m, id]
+      setMatches((m) => [id, ...m]);
+      const openMsgs = Array.isArray(c.open) ? c.open : [c.open];
       setChats((s) => ({
         ...s,
-        [id]: { msgs: [{ from: "them", text: c.open }], round: 0 },
+        [id]: {
+          msgs: openMsgs.map((text) => ({ from: "them", text })),
+          round: 0,
+        },
       }));
       setView({ name: "chat", id });
     } else if (dir === "right") {
@@ -53,6 +57,10 @@ export default function App() {
     const round = chats[id].round;
     const isLastRound = round + 1 === c.rounds.length;
     const replies = Array.isArray(opt.reply) ? opt.reply : [opt.reply];
+    const myMsgs = (Array.isArray(opt.me) ? opt.me : [opt.me]).map((text) => ({
+      from: "me",
+      text,
+    }));
 
     const add = (m) =>
       setChats((s) => ({ ...s, [id]: { ...s[id], msgs: [...s[id].msgs, m] } }));
@@ -60,7 +68,7 @@ export default function App() {
     setChats((s) => ({
       ...s,
       [id]: {
-        msgs: [...s[id].msgs, { from: "me", text: opt.me }],
+        msgs: [...s[id].msgs, ...myMsgs],
         round: round + 1,
       },
     }));

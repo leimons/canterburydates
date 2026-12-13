@@ -65,84 +65,64 @@ export const CANDIDATES = [
       "I may be young, a little vain, and far too fond of embroidery, but I'd rather love too loudly than not at all. 💐",
   },
   {
-    id: "knight",
-    name: "Knight",
-    color: "var(--color-10)",
-    location: "1 km away",
-    bio: "Brave, experienced, and prudent, sabi ni chaucer",
-    match: true,
-    open: "",
-    rounds: [
-      [
-        {
-          me: "",
-          reply: ["", ""],
-        },
-        {
-          me: "",
-          reply: ["", ""],
-        },
-        {
-          me: "",
-          reply: ["", ""],
-        },
-      ],
-      [
-        {
-          me: "",
-          reply: [""],
-        },
-        {
-          me: "",
-          reply: [""],
-        },
-        {
-          me: "",
-          reply: [""],
-        },
-      ],
-    ],
-    close: "",
-  },
-  {
     id: "wife",
-    name: "Wife of Bath",
+    name: "The Wife of Bath",
+    age: "50",
     color: "var(--color-9)",
-    location: "1 km away",
-    bio: "yes i am a wife.",
+    location: "Alabang, Muntinlupa",
+    bio: "I’m a businesswoman and divorcee with five ex-husbands; I make money making clothes and love traveling the world. I’m from the south, but I will go anywhere for you (meeting you halfway in Makati or following you abroad). You don’t have to worry because I can show you everything I know about love 😉",
+    lf: "Anyone who’s very loving, generous, adventurous – and most of all, loves to listen to me",
     match: true,
-    open: "",
+    open: [
+      "Hey there, my dear! Fancy seeing you here! Looks like the red string of fate brought you to me 😉",
+      "Are you DTF?",
+    ],
     rounds: [
       [
         {
-          me: "",
-          reply: ["", ""],
+          me: "DTF?!",
+          reply: ["DTF. Down To have some Fun!"],
         },
         {
-          me: "",
-          reply: ["", ""],
+          me: "What happened to saying hello?",
+          reply: [
+            "My goodness, that mind of yours! I only meant to ask if you wanted to have some fun!",
+          ],
         },
         {
-          me: "",
-          reply: ["", ""],
+          me: "Excuse me?",
+          reply: [
+            "Oh! Forgive my language; let me clarify myself! I meant to say, are you Down To Fall in love with me?",
+          ],
         },
       ],
       [
         {
-          me: "",
-          reply: [""],
+          me: ["Oh, silly me!", "Yes! I’m up for some fun with you!"],
+          reply: [
+            "That’s fantastic! You chose the right person for fun! With all the guys I’ve met and all the places I’ve been, I will make sure the next time you think of fun, you think about me ☺️",
+            "Get ready to have the time of your life!",
+          ],
         },
         {
-          me: "",
-          reply: [""],
+          me: ["Oh, silly me!", "Ooh, what kind of fun are we having?"],
+          reply: [
+            "Oh, I like this energy!!!!! I will show you all sorts of fun you can think of! Trust me, you came to the right place 😉",
+            "Get ready to have the time of your life!",
+          ],
         },
         {
-          me: "",
-          reply: [""],
+          me: [
+            "Oh, silly me!",
+            "Umm, no, thank you. I don’t think I’m ready for this.",
+          ],
+          reply: [
+            "Aww, that’s too bad. But that’s not my loss, dear; it’s yours. Good luck trying to find someone better than me 😉",
+            "Toodle-loo 💋 ",
+          ],
         },
       ],
     ],
-    close: "",
   },
   {
     id: "pardoner",

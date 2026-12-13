@@ -66,13 +66,13 @@ export default function ConversationPage({
           </div>
 
           <div className="shrink-0 space-y-2 pt-2">
-            {options?.map((o) => (
+            {options?.map((o, idx) => (
               <button
-                key={o.me}
+                key={idx}
                 onClick={() => onChoose(o)}
-                className="block w-full rounded-2xl border border-(--gold) px-4 py-3 text-left hover:bg-(--gold-soft)"
+                className="block w-full rounded-2xl border border-[color:var(--gold)] px-4 py-3 text-left hover:bg-[color:var(--gold-soft)]"
               >
-                {o.me}
+                {Array.isArray(o.me) ? o.me.join(" ") : o.me}
               </button>
             ))}
             {done && (
