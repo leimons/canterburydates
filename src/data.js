@@ -124,6 +124,16 @@ export const CANDIDATES = [
       },
     ],
   },
+  {
+    id: "dyer",
+    name: "The Dyer",
+    age: "55",
+    color: "var(--color-8)",
+    location: "Marikina City",
+    bio: "I love a bold color and an even bolder seat at the high table.",
+    lf: "Friends, networks, and connections.",
+    match: false,
+  },
 
   {
     id: "pardoner",
@@ -189,20 +199,13 @@ export const CANDIDATES = [
     ],
   },
   {
-    id: "fiveworkers",
-    name: "Five Craft Workers",
-    color: "var(--color-3)",
-    location: "2 km away",
-    bio: "insert",
-    match: false,
-  },
-
-  {
-    id: "reeve",
-    name: "Reeve",
-    color: "var(--color-3)",
-    location: "2 km away",
-    bio: "insert.",
+    id: "haberdasher",
+    name: "The Haberdasher",
+    age: "52",
+    color: "var(--color-2)",
+    location: "Lipa, Batangas",
+    bio: "I'd make a fine nobleman someday, and my wife agrees (don’t tell my wife I’m here).",
+    lf: "A noblewoman.",
     match: false,
   },
   {
@@ -379,6 +382,17 @@ export const CANDIDATES = [
     close:
       "Nobody knows I'm in debt, since the hat does most of the work, but you make me think I'd rather be honest than impressive, which for me is a very risky investment.",
   },
+
+  {
+    id: "carpenter",
+    name: "The Carpenter",
+    age: "58",
+    color: "var(--color-1)",
+    location: "San Mateo, Rizal",
+    bio: "Build! Build! Build!",
+    lf: "Someone who won’t measure twice 😉.",
+    match: false,
+  },
   {
     id: "physician",
     name: "The Physician",
@@ -444,15 +458,6 @@ export const CANDIDATES = [
     ],
   },
 
-  
-  {
-    id: "canon",
-    name: "Canon",
-    color: "var(--color-4)",
-    location: "4 km away",
-    bio: "insert",
-    match: false,
-  },
   {
     id: "franklin",
     name: "The Franklin",
@@ -536,7 +541,7 @@ export const CANDIDATES = [
       "I promise that I am worth your every while.",
     ],
   },
-  
+
   {
     id: "shipman",
     name: "The Shipman",
@@ -599,6 +604,17 @@ export const CANDIDATES = [
       "You get used to the sea after a while. Though, I'll admit, it never gets boring. There's always something waiting to go wrong!",
       "Well, I've got another voyage coming up soon. But if there's one thing that could make me stay on shore a little longer, it might just be you. So, when are we setting sail?",
     ],
+  },
+
+  {
+    id: "weaver",
+    name: "The Weaver",
+    age: "31",
+    color: "var(--color-6)",
+    location: "Marikina City",
+    bio: "Weaves for a living.",
+    lf: "A gal with a good weave 👩‍🦱.",
+    match: false,
   },
 
   {
