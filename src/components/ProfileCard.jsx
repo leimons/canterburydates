@@ -19,7 +19,7 @@ export default function ProfileCard({ c, fly, onSwipe }) {
   const x = fly ? (fly === "right" ? 1400 : -1400) : dx;
   const tilt = Math.max(-25, Math.min(25, x / 20));
 
-  // --- drag handling ---
+  // --- drag handling --- //
   const onDown = (e) => {
     startX.current = e.clientX;
     startT.current = Date.now();
@@ -112,7 +112,6 @@ export default function ProfileCard({ c, fly, onSwipe }) {
         <div className="flex min-h-0 flex-col justify-center px-6 py-4 md:min-w-0 md:py-8 md:pl-8 md:pr-8">
           <h4 className="sigItems shrink-0 text-xl md:text-2xl">Of me</h4>
 
-          {/* bio scrolls on its own if it's long */}
           <div className="mt-2 min-h-0 overflow-y-auto pr-1">
             <p className="text-[0.75rem] font-bold leading-5 text-[color:var(--color-3)] md:text-[0.875rem] md:leading-6">
               {c.bio}

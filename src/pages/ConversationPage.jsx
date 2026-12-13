@@ -47,7 +47,7 @@ export default function ConversationPage({
               </span>
             }
           />
-                    <div className="min-h-0 flex-1 space-y-2 overflow-y-auto pb-3">
+          <div className="min-h-0 flex-1 space-y-2 overflow-y-auto pb-3">
             {chat.msgs.map((m, i) =>
               m.from === "system" ? (
                 <p

@@ -21,7 +21,7 @@ export default function App() {
     setTimeout(() => setToast(""), 2500);
   };
 
-  // Helper: returns the round's automatic first user message (supports both `{ pre, options }` and `[{ pre, me, reply }]`)
+  // --- return first user msg --- //
   const getPreMsgs = (candidate, roundIdx) => {
     const r = candidate.rounds[roundIdx];
     if (!r) return [];
@@ -31,7 +31,7 @@ export default function App() {
     return list.map((text) => ({ from: "me", text }));
   };
 
-  // --- intro --- //
+  // --- intro  //
   const start = () => {
     setLeaving(true);
     setTimeout(() => setView({ name: "dating" }), 600);
@@ -64,7 +64,7 @@ export default function App() {
     }
   };
 
-    // --- convo reply pick --- //
+  // --- convo reply pick --- //
   const choose = (id, opt) => {
     const c = byId[id];
     const round = chats[id].round;
@@ -96,11 +96,7 @@ export default function App() {
       closeMsgs.forEach((item, cIdx) => {
         setTimeout(
           () => {
-            add(
-              typeof item === "string"
-                ? { from: "them", text: item }
-                : item,
-            );
+            add(typeof item === "string" ? { from: "them", text: item } : item);
             if (cIdx === closeMsgs.length - 1) setTyping(null);
           },
           1000 * (cIdx + 1),
@@ -121,7 +117,6 @@ export default function App() {
         () => {
           add({ from: "them", text });
 
-          // Once the last reply bubble is sent, handle close or next round's `pre` message
           if (idx === replies.length - 1) {
             if (isLastRound) {
               playClose();
