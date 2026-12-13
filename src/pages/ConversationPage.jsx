@@ -17,8 +17,9 @@ export default function ConversationPage({
     end.current?.scrollIntoView({ behavior: "smooth" });
   }, [chat.msgs.length, typing]);
 
-  const options =
+  const roundData =
     !typing && chat.round < c.rounds.length ? c.rounds[chat.round] : null;
+  const options = Array.isArray(roundData) ? roundData : roundData?.options;
   const done = chat.round >= c.rounds.length && !typing;
 
   return (

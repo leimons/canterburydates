@@ -21,6 +21,16 @@ export default function App() {
     setTimeout(() => setToast(""), 2500);
   };
 
+  // Helper: returns the round's automatic first user message (supports both `{ pre, options }` and `[{ pre, me, reply }]`)
+  const getPreMsgs = (candidate, roundIdx) => {
+    const r = candidate.rounds[roundIdx];
+    if (!r) return [];
+    const preVal = Array.isArray(r) ? r.find((o) => o.pre)?.pre : r.pre;
+    if (!preVal) return [];
+    const list = Array.isArray(preVal) ? preVal : [preVal];
+    return list.map((text) => ({ from: "me", text }));
+  };
+
   // --- intro --- //
   const start = () => {
     setLeaving(true);
@@ -41,7 +51,10 @@ export default function App() {
       setChats((s) => ({
         ...s,
         [id]: {
-          msgs: openMsgs.map((text) => ({ from: "them", text })),
+          msgs: [
+            ...openMsgs.map((text) => ({ from: "them", text })),
+            ...getPreMsgs(c, 0),
+          ],
           round: 0,
         },
       }));
@@ -80,15 +93,36 @@ export default function App() {
         () => {
           add({ from: "them", text });
 
-          // Once the last reply bubble is sent, either send c.close or stop typing
+          // Once the last reply bubble is sent, handle close or next round's `pre` message
           if (idx === replies.length - 1) {
             if (isLastRound) {
-              setTimeout(() => {
-                add({ from: "them", text: c.close });
+              const finalClose = opt.close ?? c.close;
+              if (finalClose) {
+                const closeMsgs = Array.isArray(finalClose)
+                  ? finalClose
+                  : [finalClose];
+                closeMsgs.forEach((closeText, cIdx) => {
+                  setTimeout(
+                    () => {
+                      add({ from: "them", text: closeText });
+                      if (cIdx === closeMsgs.length - 1) setTyping(null);
+                    },
+                    1000 * (cIdx + 1),
+                  );
+                });
+              } else {
                 setTyping(null);
-              }, 1000);
+              }
             } else {
-              setTyping(null);
+              const nextPre = getPreMsgs(c, round + 1);
+              if (nextPre.length) {
+                setTimeout(() => {
+                  nextPre.forEach((msg) => add(msg));
+                  setTyping(null);
+                }, 600);
+              } else {
+                setTyping(null);
+              }
             }
           }
         },

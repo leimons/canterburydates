@@ -98,24 +98,22 @@ export const CANDIDATES = [
       ],
       [
         {
-          me: ["Oh, silly me!", "Yes! I’m up for some fun with you!"],
+          pre: "Oh, silly me!",
+          me: ["Yes! I’m up for some fun with you!"],
           reply: [
             "That’s fantastic! You chose the right person for fun! With all the guys I’ve met and all the places I’ve been, I will make sure the next time you think of fun, you think about me ☺️",
             "Get ready to have the time of your life!",
           ],
         },
         {
-          me: ["Oh, silly me!", "Ooh, what kind of fun are we having?"],
+          me: ["Ooh, what kind of fun are we having?"],
           reply: [
             "Oh, I like this energy!!!!! I will show you all sorts of fun you can think of! Trust me, you came to the right place 😉",
             "Get ready to have the time of your life!",
           ],
         },
         {
-          me: [
-            "Oh, silly me!",
-            "Umm, no, thank you. I don’t think I’m ready for this.",
-          ],
+          me: ["Umm, no, thank you. I don’t think I’m ready for this."],
           reply: [
             "Aww, that’s too bad. But that’s not my loss, dear; it’s yours. Good luck trying to find someone better than me 😉",
             "Toodle-loo 💋 ",
@@ -133,34 +131,52 @@ export const CANDIDATES = [
     match: true,
     open: "",
     rounds: [
+      // Round 1 (stays a normal array)
       [
         {
-          me: "",
-          reply: ["", ""],
+          me: "DTF?!",
+          reply: ["DTF. Down To have some Fun!"],
         },
         {
-          me: "",
-          reply: ["", ""],
+          me: "What happened to saying hello?",
+          reply: [
+            "My goodness, that mind of yours! I only meant to ask if you wanted to have some fun!",
+          ],
         },
         {
-          me: "",
-          reply: ["", ""],
+          me: "Excuse me?",
+          reply: [
+            "Oh! Forgive my language; let me clarify myself! I meant to say, are you Down To Fall in love with me?",
+          ],
         },
       ],
-      [
-        {
-          me: "",
-          reply: [""],
-        },
-        {
-          me: "",
-          reply: [""],
-        },
-        {
-          me: "",
-          reply: [""],
-        },
-      ],
+      // Round 2 (wrapped in { pre, options } so "Oh, silly me!" sends first)
+      {
+        pre: "Oh, silly me!",
+        options: [
+          {
+            me: ["Yes! I’m up for some fun with you!"],
+            reply: [
+              "That’s fantastic! You chose the right person for fun! With all the guys I’ve met and all the places I’ve been, I will make sure the next time you think of fun, you think about me ☺️",
+              "Get ready to have the time of your life!",
+            ],
+          },
+          {
+            me: ["Ooh, what kind of fun are we having?"],
+            reply: [
+              "Oh, I like this energy!!!!! I will show you all sorts of fun you can think of! Trust me, you came to the right place 😉",
+              "Get ready to have the time of your life!",
+            ],
+          },
+          {
+            me: ["Umm, no, thank you. I don’t think I’m ready for this."],
+            reply: [
+              "Aww, that’s too bad. But that’s not my loss, dear; it’s yours. Good luck trying to find someone better than me 😉",
+              "Toodle-loo 💋 ",
+            ],
+          },
+        ],
+      },
     ],
     close: "",
   },
