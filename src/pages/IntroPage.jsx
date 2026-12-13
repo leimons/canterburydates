@@ -1,4 +1,5 @@
 import mLetter from "../assets/mletter.jpg";
+import goForthBtn from "../assets/goforth.png";
 
 // ============================================================
 // intropage
@@ -31,6 +32,25 @@ export default function IntroPage({ leaving, onStart }) {
         <p className="mx-auto mt-6 max-w-sm text-center font-bold text-[color:var(--text-muted)]">
           Fynde love on the wey to Caunterbury.
         </p>
+
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            onStart();
+          }}
+          className="relative mt-8 inline-grid place-items-center bg-transparent p-0 transition-transform duration-200 hover:scale-105 active:scale-95 focus:outline-none"
+        >
+          <img
+            src={goForthBtn}
+            alt="Go forth"
+            draggable={false}
+            className="h-16 w-auto object-contain sm:h-20"
+          />
+          <span className="sigItems pointer-events-none absolute inset-0 grid place-items-center text-xl text-[color:var(--color-3)] drop-shadow sm:text-2xl">
+            Go forth
+          </span>
+        </button>
       </div>
     </main>
   );
